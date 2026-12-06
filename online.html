@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="favicon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ladders of Faith</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap">
+<style>
+/* VOICE: warm, playful Sunday-school game for children and youth
+   IDEA: a painted wooden board game — Jacob's ladder of virtues vs. slippery slides of temptation
+   PICTURE: the 10×10 board itself, with golden ladders and bright playground slides
+   COLOUR and TYPE: open-sky blue ground, sunlit cream board, gold ladders, bright slides; Baloo 2 + Nunito
+   LAYOUT: modest title, board as hero, side panel (players, die, log); key of verses below; stacks under 860px */
+:root{color-scheme:light dark;--bg:light-dark(#3d8ee0,#0f2a4a);--panel:light-dark(#ffffff,#16324f);--ink:light-dark(#1b2433,#eef3fa);--soft:light-dark(#5b6678,#a9b8cc);--gold:#f2b632;--goldd:#9a6512;--line:light-dark(#dfe6ef,#2a4a6e);--slide:#2f8f8a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,44px) max(4vw,14px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font:800 clamp(32px,5vw,50px)/1.05 "Baloo 2",system-ui,sans-serif;margin:0 0 4px;color:#fff;text-wrap:balance}
+.sub{color:#e6f1ff;margin:0 0 20px;max-width:62ch}
+.game{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:22px;align-items:start}
+.boardbox{background:#6b3f1d;padding:clamp(8px,1.4vw,16px);border-radius:18px;box-shadow:0 18px 40px rgba(0,0,0,.28),inset 0 0 0 3px #8c5a2e}
+.boardbox svg{display:block;width:100%;height:auto;border-radius:8px}
+.side{background:var(--panel);border-radius:18px;padding:20px;box-shadow:0 12px 30px rgba(0,0,0,.18);display:grid;gap:16px}
+.side h2,.key h2{font:800 22px/1.2 "Baloo 2",system-ui,sans-serif;margin:0}
+.turn{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}
+.dot{width:20px;height:20px;border-radius:50%;flex:none;box-shadow:inset 0 -3px 0 rgba(0,0,0,.25)}
+.dicerow{display:flex;align-items:center;gap:16px}
+.die{width:76px;height:76px;flex:none;background:#fff;border-radius:16px;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:10px;box-shadow:0 6px 0 #c9d3e0,0 10px 18px rgba(0,0,0,.2);border:2px solid #dde4ee}
+.die i{width:13px;height:13px;border-radius:50%;place-self:center;background:transparent}
+.die i.on{background:#1b2433}
+.die.spin{animation:spin .45s ease}
+@keyframes spin{50%{transform:rotate(160deg) scale(.85)}}
+button{font:800 17px/1 Nunito,system-ui,sans-serif;min-height:48px;padding:0 20px;border-radius:14px;border:0;cursor:pointer;background:var(--gold);color:#3a2306;box-shadow:0 4px 0 var(--goldd)}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--goldd)}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid #1b6fe0;outline-offset:2px}
+button.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.players{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.players li{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:light-dark(#f3f6fa,#1d3c5e)}
+.players li.now{box-shadow:inset 0 0 0 2px var(--gold)}
+.players b{flex:1}
+.players span{color:var(--soft);font-size:14px;white-space:nowrap}
+.log{margin:0;padding:0;list-style:none;font-size:14px;color:var(--soft);display:grid;gap:4px;max-height:150px;overflow:auto}
+.log li:first-child{color:var(--ink);font-weight:700}
+.setup{display:grid;gap:10px}
+.count{display:flex;gap:8px}
+.count button{flex:1;padding:0}
+.count button[aria-pressed=false]{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.setup input{font:16px Nunito,system-ui,sans-serif;width:100%;min-height:44px;padding:0 12px;border-radius:12px;border:2px solid var(--line);background:var(--panel);color:var(--ink)}
+.namerow{display:flex;gap:10px;align-items:center}
+.key{background:var(--panel);border-radius:18px;padding:clamp(18px,3vw,32px);margin-top:22px;box-shadow:0 12px 30px rgba(0,0,0,.18)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:26px;margin-top:14px}
+.cols h3{font:800 18px/1.2 "Baloo 2",system-ui,sans-serif;margin:0 0 8px}
+.cols ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.cols li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;align-items:start}
+.sq{font-weight:800;white-space:nowrap;font-size:14px;padding:3px 0;border-radius:8px;text-align:center}
+.up .sq{background:#fff1cc;color:#7a4a05}.down .sq{background:#ddf0df;color:#1f5c2a}
+.cols q{display:block;color:var(--soft);font-size:14px;quotes:"“" "”"}
+.rules{margin:22px 0 0;padding-left:1.2em;color:var(--soft);max-width:70ch}
+.rules li{margin-bottom:4px}
+.credit{margin:18px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
+.note{font-size:13px;color:var(--soft);margin-top:12px}
+.modal{position:fixed;inset:0;background:rgba(10,20,35,.55);display:none;place-items:center;padding:16px;z-index:9}
+.modal.open{display:grid}
+.card{background:var(--panel);border-radius:22px;max-width:420px;width:100%;padding:26px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.35);border-top:10px solid var(--gold)}
+.card.down{border-top-color:var(--slide)}
+.card .tag{font-weight:800;font-size:14px;color:var(--soft)}
+.card h3{font:800 32px/1.1 "Baloo 2",system-ui,sans-serif;margin:6px 0 12px}
+.card blockquote{margin:0 0 6px;font-size:18px;font-style:italic}
+.card cite{display:block;color:var(--soft);font-style:normal;font-weight:700;margin-bottom:16px}
+.card p{margin:0 0 18px;color:var(--soft)}
+.card .mq{color:var(--ink);background:light-dark(#f3f6fa,#1d3c5e);border-radius:12px;padding:10px 12px;font-weight:700}
+.mbtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+button.grace{background:#8a3fd1;color:#fff;box-shadow:0 4px 0 #5a2290}
+.gr{color:#8a3fd1;font-weight:800}
+.tcard{border-top-color:#2f9fd6}.tqh{font-size:24px!important;line-height:1.25!important}.tanswer{color:var(--ink)!important;font-weight:800;font-size:19px;margin:0 0 4px!important}
+.tok{transition:transform .16s ease}
+.tok.slide{transition:transform .9s cubic-bezier(.5,0,.3,1)}
+@media(max-width:860px){.game{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.tok,.tok.slide{transition:none}.die.spin{animation:none}}
+
+.lobby{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:22px}
+.panel{background:var(--panel);border-radius:18px;padding:22px;box-shadow:0 12px 30px rgba(0,0,0,.18);display:grid;gap:12px;align-content:start}
+.panel h2{font:800 24px/1.2 "Baloo 2",system-ui,sans-serif;margin:0}
+.panel p{margin:0;color:var(--soft)}
+.panel input{font:16px Nunito,system-ui,sans-serif;width:100%;min-height:46px;padding:0 12px;border-radius:12px;border:2px solid var(--line);background:var(--panel);color:var(--ink)}
+#codeIn{text-transform:uppercase;letter-spacing:.2em;font-weight:800}
+.bigcode{font:800 44px/1 "Baloo 2",system-ui,sans-serif;letter-spacing:.12em;color:var(--ink)}
+.msg{color:#fff;font-weight:700;min-height:1.5em;margin:12px 0 0}
+.wait{color:var(--soft);font-weight:700;margin:0 0 6px}
+.you{font-size:12px;font-weight:800;background:var(--gold);color:#3a2306;border-radius:6px;padding:1px 6px;margin-left:6px}
+</style>
+</head>
+<body>
+<div class="band"><div class="wrap">
+  <a href="index.html" style="color:#fff;font-weight:700;text-decoration:none;display:inline-block;margin-bottom:10px">← Paul-Timothy Leadership Network</a>
+  <h1>Ladders of Faith: Play online</h1>
+  <p class="sub">Play together from different phones and places. One person creates a game and shares the code; everyone else joins with it. Talk on a phone or video call while you play.</p>
+
+  <section id="lobby" class="lobby">
+    <div class="panel">
+      <h2>Create a game</h2>
+      <p>You will get a 6-letter code to share with family and friends.</p>
+      <input id="nameA" maxlength="20" placeholder="Your name" aria-label="Your name">
+      <button id="createBtn" disabled>Create game</button>
+    </div>
+    <div class="panel">
+      <h2>Join a game</h2>
+      <p>Enter the code someone shared with you.</p>
+      <input id="codeIn" maxlength="6" placeholder="CODE" aria-label="Game code" autocomplete="off">
+      <input id="nameB" maxlength="20" placeholder="Your name" aria-label="Your name">
+      <button id="joinBtn" disabled>Join game</button>
+    </div>
+  </section>
+
+  <section id="room" class="lobby" hidden>
+    <div class="panel">
+      <h2>Game code</h2>
+      <div class="bigcode" id="roomCode"></div>
+      <p>Share this code, or send the invite link.</p>
+      <button class="ghost" id="copyBtn">Copy invite link</button>
+    </div>
+    <div class="panel">
+      <h2>Players (2 to 4)</h2>
+      <ul class="players" id="lobbyList"></ul>
+      <p class="wait" id="lobbyWait"></p>
+      <button id="startBtn" hidden>Start the game</button>
+    </div>
+  </section>
+
+  <p class="msg" id="msg" role="status">Connecting…</p>
+
+  <div class="game" id="game" hidden>
+    <div class="boardbox"><svg id="board" viewBox="0 0 1000 1000" role="img" aria-label="Game board"></svg></div>
+    <aside class="side" aria-live="polite">
+      <div class="turn" id="turn"></div>
+      <div class="dicerow">
+        <div class="die" id="die" aria-label="Die"></div>
+        <button id="roll" disabled>Roll the die</button>
+      </div>
+      <ul class="players" id="plist"></ul>
+      <h2 style="font-size:18px">What happened</h2>
+      <ul class="log" id="log"></ul>
+      <button class="ghost" id="skipBtn" hidden>Skip current turn</button>
+    </aside>
+  </div>
+  <p class="note" style="color:#e6f1ff">Created by Isaac Lawer Martey, President, Paul Timothy Leadership Network Inc. © 2026. <a href="privacy.html" style="color:#fff">Privacy policy</a></p>
+</div></div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mtitle">
+  <div class="card" id="card">
+    <div class="tag" id="mtag"></div>
+    <h3 id="mtitle"></h3>
+    <blockquote id="mverse"></blockquote>
+    <cite id="mref"></cite>
+    <p id="mq" class="mq"></p>
+    <p id="mhint"></p>
+    <div class="mbtns"><button id="gbtn" class="grace" hidden></button><button id="mbtn"></button></div>
+  </div>
+</div>
+<div class="modal" id="tmodal" role="dialog" aria-modal="true" aria-labelledby="tq">
+  <div class="card tcard">
+    <div class="tag" id="tnum"></div>
+    <h3 id="tq" class="tqh"></h3>
+    <p id="twho"></p>
+    <div id="tans" hidden><p class="tanswer" id="ta"></p><cite id="tr"></cite></div>
+    <div class="mbtns" id="tb1"><button id="tshow">Show the answer</button></div>
+    <div class="mbtns" id="tb2" hidden><button id="tright">They got it right</button><button class="ghost" id="twrong">Not this time</button></div>
+  </div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getDatabase, ref, onValue, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+// ===== Firebase settings for the Ladders of Faith project =====
+const firebaseConfig = {
+  apiKey: "AIzaSyCqcYLN_V-caz5OA3jjmfR5QH6z_bR0oFo",
+  authDomain: "ladders-of-faith.firebaseapp.com",
+  databaseURL: "https://ladders-of-faith-default-rtdb.firebaseio.com",
+  projectId: "ladders-of-faith",
+  storageBucket: "ladders-of-faith.firebasestorage.app",
+  messagingSenderId: "601202056490",
+  appId: "1:601202056490:web:b1e2e55b5739e1ea409253"
+};
+
+const LADDERS=[
+ {from:4,to:14,name:"Prayer",q:"When is a good time for our family to pray together this week?",verse:"Pray without ceasing.",ref:"1 Thessalonians 5:17"},
+ {from:9,to:31,name:"Forgiving others",q:"Why is forgiving someone sometimes hard? How does it help us?",verse:"Be ye kind one to another, tenderhearted, forgiving one another.",ref:"Ephesians 4:32"},
+ {from:20,to:38,name:"Honoring parents",q:"What is one way you can honor your parents this week?",verse:"Honour thy father and thy mother.",ref:"Exodus 20:12"},
+ {from:28,to:84,name:"Loving your neighbor",q:"Who is our neighbor? How can our family show them love?",verse:"Thou shalt love thy neighbour as thyself.",ref:"Mark 12:31"},
+ {from:40,to:59,name:"Cheerful giving",q:"What can you give to others besides money?",verse:"God loveth a cheerful giver.",ref:"2 Corinthians 9:7"},
+ {from:51,to:67,name:"Reading God's Word",q:"What is your favorite Bible story, and why?",verse:"Thy word is a lamp unto my feet, and a light unto my path.",ref:"Psalm 119:105"},
+ {from:63,to:81,name:"Telling the truth",q:"Why is it sometimes hard to tell the truth?",verse:"Speak every man truth with his neighbour.",ref:"Ephesians 4:25"},
+ {from:71,to:91,name:"Helping the needy",q:"Who in our community needs help, and how can we help?",verse:"Inasmuch as ye have done it unto one of the least of these my brethren, ye have done it unto me.",ref:"Matthew 25:40"}
+];
+const SLIDES=[
+ {from:17,to:7,name:"Lying",q:"How does a lie hurt trust between people?",verse:"Lying lips are abomination to the LORD.",ref:"Proverbs 12:22",c:"#2f9fd6"},
+ {from:54,to:34,name:"Pride",q:"What does it look like to be humble?",verse:"Pride goeth before destruction, and an haughty spirit before a fall.",ref:"Proverbs 16:18",c:"#7b3fb0"},
+ {from:62,to:19,name:"Envy",q:"What blessings do you already have that you can thank God for?",verse:"Envy the rottenness of the bones.",ref:"Proverbs 14:30",c:"#d0582a"},
+ {from:64,to:60,name:"Laziness",q:"What can we learn from the ant about hard work?",verse:"Go to the ant, thou sluggard; consider her ways, and be wise.",ref:"Proverbs 6:6",c:"#2f8f8a"},
+ {from:87,to:24,name:"Stealing",q:"Besides things, what else can people take from others, like time or credit?",verse:"Thou shalt not steal.",ref:"Exodus 20:15",c:"#2f9fd6"},
+ {from:93,to:73,name:"Anger",q:"What helps you calm down when you feel angry?",verse:"Let not the sun go down upon your wrath.",ref:"Ephesians 4:26",c:"#c23b4a"},
+ {from:95,to:75,name:"Selfishness",q:"How can you put someone else first today?",verse:"Look not every man on his own things, but every man also on the things of others.",ref:"Philippians 2:4",c:"#7b3fb0"},
+ {from:99,to:78,name:"Gossip",q:"What should you do when you hear someone gossiping?",verse:"A whisperer separateth chief friends.",ref:"Proverbs 16:28",c:"#2f8f8a"}
+];
+const TRIVIA=[{"q": "Who built the ark?", "a": "Noah", "r": "Genesis 6:14"}, {"q": "How many days and nights did it rain during the flood?", "a": "40", "r": "Genesis 7:12"}, {"q": "What did God create on the first day?", "a": "Light", "r": "Genesis 1:3"}, {"q": "Who was the first man?", "a": "Adam", "r": "Genesis 2:20"}, {"q": "Who was the first woman?", "a": "Eve", "r": "Genesis 3:20"}, {"q": "Which son of Adam killed his brother Abel?", "a": "Cain", "r": "Genesis 4:8"}, {"q": "What sign did God give Noah as a promise never to flood the earth again?", "a": "A rainbow", "r": "Genesis 9:13"}, {"q": "Who left his country at God's call and became the father of many nations?", "a": "Abraham", "r": "Genesis 12:1"}, {"q": "What was the name of Abraham's wife?", "a": "Sarah", "r": "Genesis 17:15"}, {"q": "Which son of Abraham was nearly offered as a sacrifice?", "a": "Isaac", "r": "Genesis 22:2"}, {"q": "Who sold his birthright for a bowl of stew?", "a": "Esau", "r": "Genesis 25:33"}, {"q": "Who dreamed of a ladder reaching up to heaven?", "a": "Jacob", "r": "Genesis 28:12"}, {"q": "What new name did God give Jacob?", "a": "Israel", "r": "Genesis 32:28"}, {"q": "How many sons did Jacob have?", "a": "12", "r": "Genesis 35:22"}, {"q": "Which son of Jacob received a coat of many colours?", "a": "Joseph", "r": "Genesis 37:3"}, {"q": "To whom did Joseph's brothers sell him?", "a": "Ishmaelite (Midianite) traders", "r": "Genesis 37:28"}, {"q": "Who explained Pharaoh's dream of seven fat cows and seven thin cows?", "a": "Joseph", "r": "Genesis 41:25"}, {"q": "Who found baby Moses in a basket by the river?", "a": "Pharaoh's daughter", "r": "Exodus 2:5"}, {"q": "From what did God speak to Moses in the desert?", "a": "A burning bush", "r": "Exodus 3:2"}, {"q": "Who was Moses' brother, who spoke for him?", "a": "Aaron", "r": "Exodus 4:14"}, {"q": "How many plagues did God send on Egypt?", "a": "10", "r": "Exodus 7 to 12"}, {"q": "Which sea did God part for the Israelites?", "a": "The Red Sea", "r": "Exodus 15:4"}, {"q": "What food did God send from heaven in the wilderness?", "a": "Manna", "r": "Exodus 16:31"}, {"q": "On which mountain did Moses receive the Ten Commandments?", "a": "Mount Sinai", "r": "Exodus 19:20"}, {"q": "What idol did the Israelites make while Moses was on the mountain?", "a": "A golden calf", "r": "Exodus 32:4"}, {"q": "How many years did Israel wander in the wilderness?", "a": "40", "r": "Numbers 14:33"}, {"q": "Whose donkey spoke to him?", "a": "Balaam", "r": "Numbers 22:28"}, {"q": "Who led Israel into the Promised Land after Moses?", "a": "Joshua", "r": "Joshua 1:2"}, {"q": "Which city's walls fell after the Israelites marched around it?", "a": "Jericho", "r": "Joshua 6:20"}, {"q": "Who hid the two Israelite spies in Jericho?", "a": "Rahab", "r": "Joshua 2:4"}, {"q": "Which judge defeated the Midianites with only 300 men?", "a": "Gideon", "r": "Judges 7:7"}, {"q": "Whose great strength was connected to his uncut hair?", "a": "Samson", "r": "Judges 16:17"}, {"q": "Who said to her mother-in-law, \"Whither thou goest, I will go\"?", "a": "Ruth", "r": "Ruth 1:16"}, {"q": "What was the name of Ruth's mother-in-law?", "a": "Naomi", "r": "Ruth 1:22"}, {"q": "Which boy heard God call his name at night?", "a": "Samuel", "r": "1 Samuel 3:10"}, {"q": "Who was the first king of Israel?", "a": "Saul", "r": "1 Samuel 10:24"}, {"q": "What did David use to defeat Goliath?", "a": "A sling and a stone", "r": "1 Samuel 17:49"}, {"q": "Who was David's best friend and the son of King Saul?", "a": "Jonathan", "r": "1 Samuel 18:1"}, {"q": "Which shepherd boy became king and wrote many of the Psalms?", "a": "David", "r": "Psalm 23 (title)"}, {"q": "What did Solomon ask God to give him?", "a": "Wisdom (an understanding heart)", "r": "1 Kings 3:9"}, {"q": "Who built the first temple in Jerusalem?", "a": "Solomon", "r": "1 Kings 6:14"}, {"q": "Which prophet was fed by ravens?", "a": "Elijah", "r": "1 Kings 17:6"}, {"q": "On which mountain did Elijah challenge the prophets of Baal?", "a": "Mount Carmel", "r": "1 Kings 18:19"}, {"q": "How was Elijah taken up into heaven?", "a": "By a whirlwind, with a chariot of fire", "r": "2 Kings 2:11"}, {"q": "Who asked for a double portion of Elijah's spirit?", "a": "Elisha", "r": "2 Kings 2:9"}, {"q": "Which army captain was healed of leprosy by washing seven times in the Jordan?", "a": "Naaman", "r": "2 Kings 5:14"}, {"q": "Which king began to reign when he was only eight years old?", "a": "Josiah", "r": "2 Kings 22:1"}, {"q": "Who led the rebuilding of the walls of Jerusalem?", "a": "Nehemiah", "r": "Nehemiah 2:17"}, {"q": "Which queen said \"If I perish, I perish\" as she went to save her people?", "a": "Esther", "r": "Esther 4:16"}, {"q": "Who lost everything but said, \"The LORD gave, and the LORD hath taken away\"?", "a": "Job", "r": "Job 1:21"}, {"q": "Which Psalm begins \"The LORD is my shepherd\"?", "a": "Psalm 23", "r": "Psalm 23:1"}, {"q": "Which book of the Bible is full of wise sayings, many from Solomon?", "a": "Proverbs", "r": "Proverbs 1:1"}, {"q": "Which prophet said, \"Here am I; send me\"?", "a": "Isaiah", "r": "Isaiah 6:8"}, {"q": "Which prophet was let down into a muddy dungeon?", "a": "Jeremiah", "r": "Jeremiah 38:6"}, {"q": "Who was thrown into a den of lions?", "a": "Daniel", "r": "Daniel 6:16"}, {"q": "Name the three men thrown into the fiery furnace.", "a": "Shadrach, Meshach and Abednego", "r": "Daniel 3:20"}, {"q": "Which prophet was swallowed by a great fish?", "a": "Jonah", "r": "Jonah 1:17"}, {"q": "To which city did God send Jonah to preach?", "a": "Nineveh", "r": "Jonah 1:2"}, {"q": "How long was Jonah inside the great fish?", "a": "Three days and three nights", "r": "Jonah 1:17"}, {"q": "What is the first book of the Bible?", "a": "Genesis", "r": ""}, {"q": "What is the last book of the Bible?", "a": "Revelation", "r": ""}, {"q": "How many books are in the Protestant Bible?", "a": "66", "r": ""}, {"q": "How many books are in the New Testament?", "a": "27", "r": ""}, {"q": "In which town was Jesus born?", "a": "Bethlehem", "r": "Matthew 2:1"}, {"q": "Who was the mother of Jesus?", "a": "Mary", "r": "Luke 1:30-31"}, {"q": "What gifts did the wise men bring to Jesus?", "a": "Gold, frankincense and myrrh", "r": "Matthew 2:11"}, {"q": "Who baptized Jesus?", "a": "John the Baptist", "r": "Matthew 3:13"}, {"q": "In which river was Jesus baptized?", "a": "The Jordan", "r": "Mark 1:9"}, {"q": "How many days did Jesus fast in the wilderness?", "a": "40", "r": "Matthew 4:2"}, {"q": "What was Jesus' first miracle?", "a": "Turning water into wine", "r": "John 2:11"}, {"q": "In which town did Jesus turn water into wine at a wedding?", "a": "Cana of Galilee", "r": "John 2:1"}, {"q": "How many apostles did Jesus choose?", "a": "12", "r": "Luke 6:13"}, {"q": "What work did Peter and Andrew do before following Jesus?", "a": "They were fishermen", "r": "Matthew 4:18"}, {"q": "Which disciple betrayed Jesus?", "a": "Judas Iscariot", "r": "Matthew 26:14"}, {"q": "For how many pieces of silver did Judas betray Jesus?", "a": "30", "r": "Matthew 26:15"}, {"q": "Which disciple walked on the water toward Jesus?", "a": "Peter", "r": "Matthew 14:29"}, {"q": "About how many men did Jesus feed with five loaves and two fishes?", "a": "About 5,000, besides women and children", "r": "Matthew 14:21"}, {"q": "Who climbed a sycamore tree to see Jesus?", "a": "Zacchaeus", "r": "Luke 19:4"}, {"q": "Whom did Jesus raise from the dead after four days in the tomb?", "a": "Lazarus", "r": "John 11:43"}, {"q": "What is the shortest verse in the King James Bible?", "a": "\"Jesus wept.\"", "r": "John 11:35"}, {"q": "In which parable does a traveler help a wounded stranger on the road?", "a": "The Good Samaritan", "r": "Luke 10:33"}, {"q": "In Jesus' parable, what animals did the prodigal son have to feed?", "a": "Pigs (swine)", "r": "Luke 15:15"}, {"q": "Which prayer begins \"Our Father which art in heaven\"?", "a": "The Lord's Prayer", "r": "Matthew 6:9"}, {"q": "In which sermon did Jesus say, \"Blessed are the poor in spirit\"?", "a": "The Sermon on the Mount", "r": "Matthew 5:1-3"}, {"q": "What animal did Jesus ride into Jerusalem?", "a": "A young donkey (an ass's colt)", "r": "John 12:14"}, {"q": "How many times did Peter deny knowing Jesus?", "a": "3", "r": "Matthew 26:75"}, {"q": "Which governor washed his hands to say he was innocent of Jesus' blood?", "a": "Pontius Pilate", "r": "Matthew 27:24"}, {"q": "At what place was Jesus crucified?", "a": "Golgotha (Calvary)", "r": "Luke 23:33"}, {"q": "On which day after his death did Jesus rise again?", "a": "The third day", "r": "Luke 24:46"}, {"q": "Who was the first person to see Jesus after he rose?", "a": "Mary Magdalene", "r": "Mark 16:9"}, {"q": "Which disciple would not believe until he saw Jesus' wounds?", "a": "Thomas", "r": "John 20:27"}, {"q": "What appeared over the disciples' heads at Pentecost?", "a": "Tongues like fire", "r": "Acts 2:3"}, {"q": "Who was the first Christian stoned to death for his faith?", "a": "Stephen", "r": "Acts 7:59"}, {"q": "What was the apostle Paul's name before he was called Paul?", "a": "Saul", "r": "Acts 13:9"}, {"q": "On the road to which city did Saul see a bright light from heaven?", "a": "Damascus", "r": "Acts 9:3"}, {"q": "Who prayed and sang hymns with Paul at midnight in prison?", "a": "Silas", "r": "Acts 16:25"}, {"q": "Which chapter of the Bible is known as the \"love chapter\"?", "a": "1 Corinthians 13", "r": ""}, {"q": "Name one fruit of the Spirit.", "a": "Love, joy, peace, longsuffering, gentleness, goodness, faith, meekness or temperance", "r": "Galatians 5:22-23"}, {"q": "What is \"the sword of the Spirit\"?", "a": "The word of God", "r": "Ephesians 6:17"}, {"q": "Who wrote the book of Revelation on the island of Patmos?", "a": "John", "r": "Revelation 1:9"}, {"q": "What did God make on the sixth day of creation?", "a": "Land animals and people", "r": "Genesis 1:24-27"}, {"q": "What did God do on the seventh day?", "a": "He rested", "r": "Genesis 2:2"}, {"q": "What was the name of the garden where Adam and Eve lived?", "a": "Eden", "r": "Genesis 2:8"}, {"q": "What did Adam and Eve sew together to cover themselves?", "a": "Fig leaves", "r": "Genesis 3:7"}, {"q": "What was the name of Adam and Eve's son born after Abel died?", "a": "Seth", "r": "Genesis 4:25"}, {"q": "Who lived longer than anyone else in the Bible?", "a": "Methuselah (969 years)", "r": "Genesis 5:27"}, {"q": "Who \"walked with God: and he was not; for God took him\"?", "a": "Enoch", "r": "Genesis 5:24"}, {"q": "What bird came back to Noah with an olive leaf?", "a": "A dove", "r": "Genesis 8:11"}, {"q": "What tower did people build trying to reach heaven?", "a": "The tower of Babel", "r": "Genesis 11:9"}, {"q": "Who was Abraham's nephew who escaped from Sodom?", "a": "Lot", "r": "Genesis 19:15"}, {"q": "What happened to Lot's wife when she looked back?", "a": "She became a pillar of salt", "r": "Genesis 19:26"}, {"q": "How old was Abraham when Isaac was born?", "a": "100", "r": "Genesis 21:5"}, {"q": "What did Sarah do when she heard she would have a son in her old age?", "a": "She laughed", "r": "Genesis 18:12"}, {"q": "Who became Isaac's wife?", "a": "Rebekah", "r": "Genesis 24:67"}, {"q": "Who were Isaac's twin sons?", "a": "Esau and Jacob", "r": "Genesis 25:25-26"}, {"q": "Whom did Jacob work seven years to marry?", "a": "Rachel", "r": "Genesis 29:18"}, {"q": "Whom did Laban trick Jacob into marrying first?", "a": "Leah", "r": "Genesis 29:25"}, {"q": "How long did Jacob wrestle with the man who blessed him?", "a": "All night, until daybreak", "r": "Genesis 32:24"}, {"q": "Who was the youngest son of Jacob?", "a": "Benjamin", "r": "Genesis 35:18"}, {"q": "What did Joseph hide in Benjamin's sack?", "a": "His silver cup", "r": "Genesis 44:2"}, {"q": "In which Egyptian officer's house did Joseph work as a servant?", "a": "Potiphar", "r": "Genesis 39:1"}, {"q": "Who watched from a distance over baby Moses in the river?", "a": "His sister", "r": "Exodus 2:4"}, {"q": "What name did God give for Himself at the burning bush?", "a": "I AM THAT I AM", "r": "Exodus 3:14"}, {"q": "What was the first plague on Egypt?", "a": "Water turned to blood", "r": "Exodus 7:20"}, {"q": "What was the last plague on Egypt?", "a": "The death of the firstborn", "r": "Exodus 12:29"}, {"q": "What meal did Israel eat the night they left Egypt?", "a": "The Passover", "r": "Exodus 12:11"}, {"q": "How did God lead Israel by day and by night?", "a": "A pillar of cloud by day, a pillar of fire by night", "r": "Exodus 13:21"}, {"q": "Who led the women in song with a timbrel after crossing the sea?", "a": "Miriam", "r": "Exodus 15:20"}, {"q": "What came out of the rock when Moses struck it?", "a": "Water", "r": "Exodus 17:6"}, {"q": "Who held up Moses' hands so Israel would win the battle?", "a": "Aaron and Hur", "r": "Exodus 17:12"}, {"q": "Which commandment says to remember the sabbath day?", "a": "The fourth: keep it holy", "r": "Exodus 20:8"}, {"q": "What was the sacred chest that went before Israel called?", "a": "The ark of the covenant", "r": "Numbers 10:33"}, {"q": "How many spies did Moses send into Canaan?", "a": "12", "r": "Numbers 13:2"}, {"q": "Which two spies gave a good report about the land?", "a": "Joshua and Caleb", "r": "Numbers 14:6"}, {"q": "What did the spies carry back on a pole between two men?", "a": "A cluster of grapes", "r": "Numbers 13:23"}, {"q": "Why was Moses not allowed to enter the Promised Land?", "a": "He struck the rock instead of speaking to it", "r": "Numbers 20:11-12"}, {"q": "From which mountain did Moses see the Promised Land?", "a": "Mount Nebo (Pisgah)", "r": "Deuteronomy 34:1"}, {"q": "Which book says, \"Thou shalt love the LORD thy God with all thine heart\"?", "a": "Deuteronomy", "r": "Deuteronomy 6:5"}, {"q": "Which river did Israel cross on dry ground under Joshua?", "a": "The Jordan", "r": "Joshua 3:17"}, {"q": "What did Rahab tie in her window?", "a": "A scarlet line (cord)", "r": "Joshua 2:21"}, {"q": "What did Joshua ask the sun to do?", "a": "Stand still", "r": "Joshua 10:12"}, {"q": "Who said, \"As for me and my house, we will serve the LORD\"?", "a": "Joshua", "r": "Joshua 24:15"}, {"q": "Which woman judged Israel under a palm tree?", "a": "Deborah", "r": "Judges 4:4-5"}, {"q": "What did Gideon lay on the ground to test God?", "a": "A fleece of wool", "r": "Judges 6:37"}, {"q": "Besides trumpets, what did Gideon's men carry?", "a": "Empty pitchers with lamps inside", "r": "Judges 7:16"}, {"q": "What animal did Samson kill with his bare hands?", "a": "A lion", "r": "Judges 14:6"}, {"q": "Who betrayed Samson to the Philistines?", "a": "Delilah", "r": "Judges 16:18"}, {"q": "Whom did Ruth marry in Bethlehem?", "a": "Boaz", "r": "Ruth 4:13"}, {"q": "Who was Samuel's mother, who prayed for a son?", "a": "Hannah", "r": "1 Samuel 1:20"}, {"q": "Which priest did young Samuel serve under?", "a": "Eli", "r": "1 Samuel 2:11"}, {"q": "What was David's work before he became king?", "a": "Shepherd", "r": "1 Samuel 16:11"}, {"q": "Who anointed David to be king?", "a": "Samuel", "r": "1 Samuel 16:13"}, {"q": "What instrument did David play for King Saul?", "a": "The harp", "r": "1 Samuel 16:23"}, {"q": "How many smooth stones did David choose to face Goliath?", "a": "Five", "r": "1 Samuel 17:40"}, {"q": "Which Philistine city was Goliath from?", "a": "Gath", "r": "1 Samuel 17:4"}, {"q": "Which son of David led a rebellion against him?", "a": "Absalom", "r": "2 Samuel 15:10"}, {"q": "Who was the mother of King Solomon?", "a": "Bathsheba", "r": "2 Samuel 12:24"}, {"q": "How did Solomon find out which woman was a baby's real mother?", "a": "He offered to divide the child; the real mother gave it up to save its life", "r": "1 Kings 3:25-27"}, {"q": "Which queen visited Solomon to test his wisdom?", "a": "The queen of Sheba", "r": "1 Kings 10:1"}, {"q": "Which wicked queen threatened Elijah's life?", "a": "Jezebel", "r": "1 Kings 19:2"}, {"q": "What never ran out for the widow of Zarephath?", "a": "Her meal (flour) and oil", "r": "1 Kings 17:16"}, {"q": "After the wind, earthquake and fire, how did God speak to Elijah?", "a": "In a still small voice", "r": "1 Kings 19:12"}, {"q": "What did Elisha make float on the water?", "a": "An iron axe head", "r": "2 Kings 6:6"}, {"q": "Which king was given 15 more years of life after he prayed?", "a": "Hezekiah", "r": "2 Kings 20:6"}, {"q": "Which king of Babylon had the three men thrown into the furnace?", "a": "Nebuchadnezzar", "r": "Daniel 3:19"}, {"q": "What words appeared on the wall at Belshazzar's feast?", "a": "Mene, Mene, Tekel, Upharsin", "r": "Daniel 5:25"}, {"q": "What did Daniel ask to eat instead of the king's food?", "a": "Pulse (vegetables) and water", "r": "Daniel 1:12"}, {"q": "Who was Esther's cousin who raised her?", "a": "Mordecai", "r": "Esther 2:7"}, {"q": "Who plotted to destroy the Jews in the book of Esther?", "a": "Haman", "r": "Esther 3:6"}, {"q": "What plant did God grow to give Jonah shade?", "a": "A gourd", "r": "Jonah 4:6"}, {"q": "Which prophet saw a valley of dry bones come to life?", "a": "Ezekiel", "r": "Ezekiel 37:1"}, {"q": "Which prophet foretold that the Saviour would come from Bethlehem?", "a": "Micah", "r": "Micah 5:2"}, {"q": "Which prophet was told by God to marry Gomer?", "a": "Hosea", "r": "Hosea 1:3"}, {"q": "What is the longest chapter in the Bible?", "a": "Psalm 119", "r": ""}, {"q": "Which book comes right after the four Gospels?", "a": "Acts", "r": ""}, {"q": "Name the four Gospels.", "a": "Matthew, Mark, Luke and John", "r": ""}, {"q": "Which angel told Mary she would have a son?", "a": "Gabriel", "r": "Luke 1:26-27"}, {"q": "Who was Mary's husband?", "a": "Joseph", "r": "Matthew 1:16"}, {"q": "Where was baby Jesus laid after he was born?", "a": "In a manger", "r": "Luke 2:7"}, {"q": "Who told the shepherds that Jesus was born?", "a": "An angel of the Lord", "r": "Luke 2:9-10"}, {"q": "What led the wise men to Jesus?", "a": "A star", "r": "Matthew 2:9"}, {"q": "Which king tried to kill baby Jesus?", "a": "Herod", "r": "Matthew 2:16"}, {"q": "To which country did Joseph take Mary and Jesus to escape?", "a": "Egypt", "r": "Matthew 2:14"}, {"q": "How old was Jesus when he stayed behind at the temple?", "a": "12", "r": "Luke 2:42"}, {"q": "What did John the Baptist eat?", "a": "Locusts and wild honey", "r": "Matthew 3:4"}, {"q": "What came down on Jesus like a dove at his baptism?", "a": "The Spirit of God", "r": "Matthew 3:16"}, {"q": "What was Matthew's job before he followed Jesus?", "a": "Tax collector (publican)", "r": "Matthew 10:3"}, {"q": "Which two brothers did Jesus call \"sons of thunder\"?", "a": "James and John", "r": "Mark 3:17"}, {"q": "What did Jesus say to calm the storm?", "a": "\"Peace, be still\"", "r": "Mark 4:39"}, {"q": "Which tiny seed did Jesus compare to the kingdom of heaven?", "a": "A mustard seed", "r": "Matthew 13:31"}, {"q": "In Jesus' parable, how many sheep did the shepherd leave to find the lost one?", "a": "99", "r": "Luke 15:4"}, {"q": "Which two sisters welcomed Jesus into their home?", "a": "Mary and Martha", "r": "Luke 10:38-39"}, {"q": "Jesus healed ten lepers. How many came back to thank him?", "a": "One", "r": "Luke 17:15-17"}, {"q": "What did Jesus say when his disciples tried to send children away?", "a": "\"Suffer the little children to come unto me, and forbid them not\"", "r": "Mark 10:14"}, {"q": "What did Jesus wash at the Last Supper?", "a": "His disciples' feet", "r": "John 13:5"}, {"q": "In which garden did Jesus pray before he was arrested?", "a": "Gethsemane", "r": "Matthew 26:36"}, {"q": "Who was made to carry Jesus' cross?", "a": "Simon of Cyrene", "r": "Luke 23:26"}, {"q": "Who gave his own tomb for Jesus' burial?", "a": "Joseph of Arimathaea", "r": "Matthew 27:57-60"}, {"q": "Whose rod budded and bore almonds to show God had chosen him?", "a": "Aaron", "r": "Numbers 17:8"}, {"q": "Before he went up to heaven, what did Jesus tell his disciples to do?", "a": "Go and teach all nations, baptizing them", "r": "Matthew 28:19"}];
+const STARS=[6,12,23,26,33,37,45,48,56,66,69,77,83,89,97];
+const COLORS=["#e0402f","#2f6fe0","#f2a60c","#8a3fd1"];
+const OFF=[[-20,-20],[20,-20],[-20,20],[20,20]];
+const $=id=>document.getElementById(id);
+const svg=$("board");
+const ctr=n=>{const r=Math.floor((n-1)/10),c0=(n-1)%10,c=r%2?9-c0:c0;return[c*100+50,(9-r)*100+50]};
+const ROWS=[["#fff6dc","#ffe7ad"],["#e8f4ff","#cfe6ff"],["#fff0e6","#ffd9bf"],["#eaf8ea","#cdeccd"],["#f4ecff","#e2d3ff"]];
+
+function drawBoard(){
+  let s="<defs><filter id='sh' x='-20%' y='-20%' width='140%' height='140%'><feDropShadow dx='0' dy='4' stdDeviation='4' flood-opacity='.3'/></filter></defs>";
+  for(let n=1;n<=100;n++){
+    const r=Math.floor((n-1)/10),[x,y]=ctr(n),pal=ROWS[r%5];
+    s+=`<rect x="${x-50}" y="${y-50}" width="100" height="100" fill="${pal[(n+r)%2]}" stroke="#c9a77a" stroke-width="1.5"/>`;
+  }
+  const [hx,hy]=ctr(100);
+  s+=`<rect x="${hx-50}" y="${hy-50}" width="100" height="100" fill="#fff3b0"/><path d="M${hx-26} ${hy+22}l-6-34 18 16 14-24 14 24 18-16-6 34z" fill="#f2b632" stroke="#9a6512" stroke-width="3" stroke-linejoin="round"/><text x="${hx}" y="${hy+42}" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="17" fill="#7a4a05">Heaven</text>`;
+  const [sx,sy]=ctr(1);
+  s+=`<text x="${sx}" y="${sy+40}" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="18" fill="#1f5c2a">Start</text>`;
+  LADDERS.forEach(l=>s+=ladder(l));
+  SLIDES.forEach(k=>s+=slide(k));
+  STARS.forEach(n=>{const [x,y]=ctr(n);s+=`<path transform="translate(${x+30} ${y+30})" d="M0-16L4.7-6.5 15.2-4.9 7.6 2.5 9.4 13 0 8 -9.4 13 -7.6 2.5 -15.2-4.9 -4.7-6.5Z" fill="#f2b632" stroke="#9a6512" stroke-width="2.5" stroke-linejoin="round"/>`});
+  for(let n=1;n<=100;n++){const [x,y]=ctr(n);s+=`<text x="${x-43}" y="${y-29}" font-family="Nunito,sans-serif" font-weight="800" font-size="20" fill="#5a4630" stroke="#fffaf0" stroke-width="5" paint-order="stroke" stroke-linejoin="round">${n}</text>`}
+  s+=`<g id="toks"></g>`;
+  svg.innerHTML=s;
+}
+function ladder(l){
+  const [x1,y1]=ctr(l.from),[x2,y2]=ctr(l.to),dx=x2-x1,dy=y2-y1,len=Math.hypot(dx,dy),px=-dy/len*17,py=dx/len*17;
+  let g=`<g filter="url(#sh)" stroke-linecap="round">`;
+  const n=Math.max(2,Math.floor(len/42));
+  for(let i=1;i<n;i++){const t=i/n,cx=x1+dx*t,cy=y1+dy*t;g+=`<line x1="${cx+px}" y1="${cy+py}" x2="${cx-px}" y2="${cy-py}" stroke="#9a6512" stroke-width="9"/><line x1="${cx+px}" y1="${cy+py}" x2="${cx-px}" y2="${cy-py}" stroke="#f7cf6b" stroke-width="5"/>`}
+  [1,-1].forEach(sg=>g+=`<line x1="${x1+px*sg}" y1="${y1+py*sg}" x2="${x2+px*sg}" y2="${y2+py*sg}" stroke="#9a6512" stroke-width="13"/><line x1="${x1+px*sg}" y1="${y1+py*sg}" x2="${x2+px*sg}" y2="${y2+py*sg}" stroke="#f2b632" stroke-width="8"/>`);
+  return g+"</g>";
+}
+function slide(k){
+  const [hx,hy]=ctr(k.from),[tx,ty]=ctr(k.to),dx=tx-hx,dy=ty-hy,len=Math.hypot(dx,dy),ux=dx/len,uy=dy/len,px=-uy,py=ux;
+  const bend=Math.min(60,len*.18),N=40;let d="",e1="",e2="";
+  for(let i=0;i<=N;i++){const t=i/N,a=Math.sin(t*Math.PI)*bend,x=hx+dx*t+px*a,y=hy+dy*t+py*a;
+    d+=(i?"L":"M")+x.toFixed(1)+" "+y.toFixed(1);
+    e1+=(i?"L":"M")+(x+px*15).toFixed(1)+" "+(y+py*15).toFixed(1);
+    e2+=(i?"L":"M")+(x-px*15).toFixed(1)+" "+(y-py*15).toFixed(1)}
+  return `<g filter="url(#sh)" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="${d}" stroke="#ffffff" stroke-opacity=".7" stroke-width="40"/><path d="${d}" stroke="${k.c}" stroke-width="30"/><path d="${d}" stroke="#ffffff" stroke-opacity=".35" stroke-width="8"/><path d="${e1}" stroke="#1d2a3a" stroke-opacity=".35" stroke-width="4"/><path d="${e2}" stroke="#1d2a3a" stroke-opacity=".35" stroke-width="4"/>
+  <circle cx="${hx}" cy="${hy}" r="20" fill="${k.c}" stroke="#fff" stroke-width="5"/><path d="M${hx-7} ${hy-4}l7 9 7-9" stroke="#fff" stroke-width="4"/>
+  <ellipse cx="${tx}" cy="${ty}" rx="24" ry="10" fill="#d9c7a3" stroke="#a88d5c" stroke-width="3"/></g>`;
+}
+
+const PIPS={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
+function showDie(v){$("die").innerHTML=Array.from({length:9},(_,i)=>`<i class="${PIPS[v].includes(i)?"on":""}"></i>`).join("");$("die").setAttribute("aria-label","Die shows "+v)}
+
+
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getDatabase(app);
+let uid=null,code=null,roomRef=null,st=null,lastSeq=-1,animUid=null,tokenKey="",revealKey="";
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const esc=t=>String(t).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const msg=t=>{$("msg").textContent=t};
+const shuffled=()=>{const a=TRIVIA.map((_,i)=>i);for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
+const CH="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+const genCode=()=>Array.from({length:6},()=>CH[Math.floor(Math.random()*CH.length)]).join("");
+try{const n=localStorage.getItem("lof-name");if(n){$("nameA").value=n;$("nameB").value=n}}catch(e){}
+const saveName=n=>{try{localStorage.setItem("lof-name",n)}catch(e){}};
+if(location.hash.length===7)$("codeIn").value=location.hash.slice(1).toUpperCase();
+
+drawBoard();showDie(1);
+signInAnonymously(auth).catch(e=>msg("Could not connect ("+e.code+"). Check your internet and reload."));
+onAuthStateChanged(auth,u=>{if(u){uid=u.uid;$("createBtn").disabled=false;$("joinBtn").disabled=false;msg("")}});
+
+function addLog(r,t){const l=r.log||[];l.push(t);r.log=l.slice(-12)}
+function nextTurn(r){r.turn=(r.turn+1)%r.order.length}
+function afterLand(r,u,checkLS){
+  const p=r.players[u];
+  if(checkLS){
+    const li=LADDERS.findIndex(l=>l.from===p.pos),si=SLIDES.findIndex(l=>l.from===p.pos);
+    if(li>=0){r.event={kind:"ladder",i:li,uid:u};return}
+    if(si>=0){r.event={kind:"slide",i:si,uid:u};return}
+  }
+  if(p.pos===100){r.status="over";r.winner=u;r.event={kind:"win",uid:u};addLog(r,p.name+" reached Heaven and wins!");return}
+  if(STARS.includes(p.pos)){let d=r.deck||[];if(!d.length)d=shuffled();const q=d.pop();r.deck=d;r.event={kind:"trivia",q,uid:u};return}
+  nextTurn(r);
+}
+function act(fn){if(!roomRef)return Promise.resolve();return runTransaction(roomRef,r=>{if(!r)return r;return fn(r)}).catch(e=>msg("Connection problem: "+e.message))}
+
+$("createBtn").onclick=async()=>{
+  const name=$("nameA").value.trim()||"Player 1";saveName(name);
+  code=genCode();roomRef=ref(db,"rooms/"+code);
+  const res=await runTransaction(roomRef,r=>{if(r)return;return{host:uid,created:Date.now(),status:"lobby",turn:0,seq:0,die:1,order:[uid],players:{[uid]:{name,color:0,pos:0,grace:0}},deck:shuffled(),log:[name+" created the game."]}});
+  if(!res||!res.committed){msg("Please try again.");return}
+  listen();
+};
+$("joinBtn").onclick=async()=>{
+  const c=$("codeIn").value.trim().toUpperCase(),name=$("nameB").value.trim()||"Player";saveName(name);
+  if(!/^[A-Z0-9]{6}$/.test(c)){msg("Enter the 6-letter code.");return}
+  code=c;roomRef=ref(db,"rooms/"+code);let why="";
+  const res=await runTransaction(roomRef,r=>{
+    if(!r)return r;
+    if(r.players&&r.players[uid])return r;
+    if(r.status!=="lobby"){why="That game has already started.";return}
+    if(r.order.length>=4){why="That game is full (4 players).";return}
+    const used=Object.values(r.players).map(p=>p.color);let col=0;while(used.includes(col))col++;
+    r.players[uid]={name,color:col,pos:0,grace:0};r.order.push(uid);addLog(r,name+" joined.");return r;
+  }).catch(e=>{why="Could not join: "+e.message});
+  if(!res||!res.committed||!res.snapshot.exists()){msg(why||"No game found with that code.");roomRef=null;return}
+  listen();
+};
+function listen(){
+  history.replaceState(null,"","#"+code);
+  $("lobby").hidden=true;msg("");
+  onValue(roomRef,snap=>render(snap.val()));
+}
+$("copyBtn").onclick=async()=>{const link=location.origin+location.pathname+"#"+code;try{await navigator.clipboard.writeText(link);msg("Invite link copied: "+link)}catch(e){msg("Share this link: "+link)}};
+$("startBtn").onclick=()=>act(r=>{if(r.host!==uid||r.status!=="lobby"||r.order.length<2)return;r.status="playing";r.turn=0;addLog(r,"The game has started! "+r.players[r.order[0]].name+" goes first. Roll a 6 to start.");return r});
+$("skipBtn").onclick=()=>act(r=>{if(r.host!==uid||r.status!=="playing")return;addLog(r,r.players[r.order[r.turn]].name+"'s turn was skipped.");r.event=null;r.bonus=null;nextTurn(r);return r});
+
+$("roll").onclick=()=>{
+  $("roll").disabled=true;const d=$("die");d.classList.remove("spin");void d.offsetWidth;d.classList.add("spin");
+  act(r=>{
+    if(r.status!=="playing"||r.event||r.order[r.turn]!==uid)return;
+    const p=r.players[uid],v=1+Math.floor(Math.random()*6),bonus=r.bonus||[];
+    r.die=v;r.seq=(r.seq||0)+1;
+    if(v===6){
+      if(p.pos===0&&!bonus.length){p.grace=3;addLog(r,p.name+" rolled a 6, starts the journey and receives 3 Grace cards! Roll again.")}
+      else addLog(r,p.name+" rolled a 6! Roll again and add them together.");
+      bonus.push(6);r.bonus=bonus;return r;
+    }
+    if(p.pos===0&&!bonus.length){addLog(r,p.name+" rolled "+v+". You need a 6 to start.");nextTurn(r);return r}
+    const rolls=[...bonus,v],tot=rolls.reduce((a,b)=>a+b,0);r.bonus=null;
+    let t=p.pos+tot,path=[];
+    if(t>100){for(let s=p.pos+1;s<=100;s++)path.push(s);for(let s=99;s>=200-t;s--)path.push(s);t=200-t}
+    else for(let s=p.pos+1;s<=t;s++)path.push(s);
+    p.pos=t;r.move={seq:r.seq,uid,path};
+    addLog(r,p.name+" rolled "+rolls.join(" + ")+(rolls.length>1?" = "+tot:"")+" and moved to "+t+".");
+    afterLand(r,uid,true);return r;
+  });
+};
+function resolve(choice){
+  act(r=>{
+    const ev=r.event;if(!ev)return;
+    if(ev.kind==="ladder"||ev.kind==="slide"){
+      if(ev.uid!==uid)return;
+      const p=r.players[uid],it=ev.kind==="ladder"?LADDERS[ev.i]:SLIDES[ev.i];
+      r.event=null;
+      if(choice==="grace"&&ev.kind==="slide"&&p.grace>0){p.grace--;addLog(r,p.name+" used a Grace card and stayed on "+p.pos+" ("+p.grace+" left).");nextTurn(r);return r}
+      p.pos=it.to;r.seq=(r.seq||0)+1;r.move={seq:r.seq,uid,jump:it.to};
+      addLog(r,ev.kind==="ladder"?p.name+" climbed the ladder of "+it.name+" to "+it.to+"!":p.name+" slid down the slide of "+it.name+" to "+it.to+".");
+      afterLand(r,uid,false);return r;
+    }
+    if(ev.kind==="trivia"){
+      if(ev.uid===uid)return;
+      const p=r.players[ev.uid];r.event=null;
+      if(choice==="right"){addLog(r,p.name+" answered the trivia question correctly and rolls again!")}
+      else{addLog(r,p.name+" missed the trivia question.");nextTurn(r)}
+      return r;
+    }
+    if(ev.kind==="win"&&choice==="again"){
+      if(r.host!==uid)return;
+      for(const u of r.order){r.players[u].pos=0;r.players[u].grace=0}
+      r.status="playing";r.turn=0;r.event=null;r.bonus=null;r.winner=null;r.move=null;addLog(r,"New game! Roll a 6 to start.");return r;
+    }
+  });
+}
+$("mbtn").onclick=()=>resolve(st&&st.event&&st.event.kind==="win"?"again":"move");
+$("gbtn").onclick=()=>resolve("grace");
+$("tshow").onclick=()=>{revealKey=st&&st.event?st.seq+"-"+st.event.q:"";showTrivia()};
+$("tright").onclick=()=>resolve("right");
+$("twrong").onclick=()=>resolve("wrong");
+
+function place(i,n,slide){const t=document.getElementById("tk"+i);if(!t)return;const[x,y]=ctr(Math.max(1,n));t.classList.toggle("slide",!!slide);t.style.transform=`translate(${x+OFF[i][0]}px,${y+OFF[i][1]}px)`}
+function drawTokens(){
+  const g=document.getElementById("toks");if(!g)return;
+  g.innerHTML=st.order.map((u,i)=>{const p=st.players[u];return`<g class="tok" id="tk${i}"><circle r="17" fill="${COLORS[p.color]}" stroke="#fff" stroke-width="4"/><text y="6" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="17" fill="#fff">${i+1}</text></g>`}).join("");
+}
+async function playMove(m){
+  const i=st.order.indexOf(m.uid);if(i<0)return;animUid=m.uid;
+  if(m.path)for(const s of m.path){place(i,s,false);await wait(190)}
+  else if(m.jump!=null){place(i,m.jump,true);await wait(950)}
+  animUid=null;controls();showEvent();
+}
+function render(s){
+  st=s;
+  if(!s){msg("This game has ended or no longer exists.");$("room").hidden=true;$("game").hidden=true;$("lobby").hidden=false;return}
+  const mine=s.players&&s.players[uid];
+  if(!mine){msg("You are not in this game.");return}
+  if(s.status==="lobby"){
+    $("room").hidden=false;$("game").hidden=true;$("roomCode").textContent=code;
+    $("lobbyList").innerHTML=s.order.map(u=>{const p=s.players[u];return`<li><span class="dot" style="background:${COLORS[p.color]}"></span><b>${esc(p.name)}</b>${u===uid?'<span class="you">You</span>':""}${u===s.host?"<span>Host</span>":""}</li>`}).join("");
+    const host=s.host===uid;$("startBtn").hidden=!host;$("startBtn").disabled=s.order.length<2;
+    $("lobbyWait").textContent=host?(s.order.length<2?"Waiting for at least one more player…":"Everyone in? Start when ready."):"Waiting for the host to start…";
+    return;
+  }
+  $("room").hidden=true;$("game").hidden=false;
+  const key=s.order.join(",");if(key!==tokenKey){tokenKey=key;drawTokens()}
+  showDie(s.die||1);
+  let mv=null;
+  if(lastSeq<0)lastSeq=s.move?s.move.seq:0;
+  else if(s.move&&s.move.seq>lastSeq){mv=s.move;lastSeq=s.move.seq}
+  if(mv)animUid=mv.uid;
+  s.order.forEach((u,i)=>{if(u!==animUid)place(i,s.players[u].pos,false)});
+  if(mv)playMove(mv);
+  const cu=s.order[s.turn],cp=s.players[cu];
+  $("turn").innerHTML=`<span class="dot" style="background:${COLORS[cp.color]}"></span><span></span>`;
+  $("turn").lastChild.textContent=s.status==="over"?s.players[s.winner].name+" reached Heaven!":(cu===uid?"Your turn":cp.name+"'s turn");
+  $("plist").innerHTML=s.order.map(u=>{const p=s.players[u];return`<li class="${u===cu?"now":""}"><span class="dot" style="background:${COLORS[p.color]}"></span><b>${esc(p.name)}${u===uid?'<span class="you">You</span>':""}</b><span>${p.pos?"Square "+p.pos:"Not started"} · <span class="gr">${p.grace||0} grace</span></span></li>`}).join("");
+  $("log").innerHTML=(s.log||[]).slice().reverse().map(t=>`<li>${esc(t)}</li>`).join("");
+  $("skipBtn").hidden=!(s.host===uid&&s.status==="playing"&&cu!==uid);
+  controls();showEvent();
+}
+function controls(){
+  if(!st)return;const my=st.status==="playing"&&st.order[st.turn]===uid&&!st.event&&!animUid;
+  $("roll").disabled=!my;$("roll").textContent=(st.bonus&&st.bonus.length&&my)?"Roll again":"Roll the die";
+}
+function showEvent(){
+  const ev=st&&st.event;
+  if(!ev||animUid){$("modal").classList.remove("open");$("tmodal").classList.remove("open");return}
+  if(ev.kind==="trivia"){$("modal").classList.remove("open");showTrivia();return}
+  $("tmodal").classList.remove("open");
+  const who=st.players[ev.uid].name,me=ev.uid===uid;
+  if(ev.kind==="win"){
+    $("card").className="card";$("mtag").textContent="Winner!";$("mtitle").textContent=who+" reached Heaven!";
+    $("mverse").textContent="“Be thou faithful unto death, and I will give thee a crown of life.”";$("mref").textContent="Revelation 2:10 (KJV)";
+    $("mq").hidden=true;$("gbtn").hidden=true;
+    const host=st.host===uid;$("mbtn").hidden=!host;$("mbtn").textContent="Play again";$("mhint").textContent=host?"":"Waiting for the host to start a new game.";
+    $("modal").classList.add("open");return;
+  }
+  const up=ev.kind==="ladder",it=up?LADDERS[ev.i]:SLIDES[ev.i];
+  $("card").className="card"+(up?"":" down");
+  $("mtag").textContent=(up?"Ladder! ":"Slide! ")+who+" landed on "+it.from;
+  $("mtitle").textContent=it.name;$("mverse").textContent="“"+it.verse+"”";$("mref").textContent=it.ref+" (KJV)";
+  $("mq").hidden=!it.q;$("mq").textContent=it.q?"Talk about it: "+it.q:"";
+  const g=st.players[ev.uid].grace||0;
+  $("gbtn").hidden=!(me&&!up&&g>0);$("gbtn").textContent="Use a Grace card ("+g+" left)";
+  $("mbtn").hidden=!me;$("mbtn").textContent=up?"Climb up":"Slide down";
+  $("mhint").textContent=me?"Look it up in your Bible, read it aloud and talk about it together.":"Look it up together. Waiting for "+who+" to continue…";
+  $("modal").classList.add("open");
+}
+function showTrivia(){
+  const ev=st.event,t=TRIVIA[ev.q],who=st.players[ev.uid].name,me=ev.uid===uid,key=st.seq+"-"+ev.q;
+  $("tnum").textContent="Star square! Bible trivia for "+who;$("tq").textContent=t.q;
+  $("ta").textContent=t.a;$("tr").textContent=t.r?t.r+" (KJV)":"";
+  const shown=!me&&revealKey===key;
+  $("twho").textContent=me?"Answer out loud. Another player will check your answer.":"Read the question to "+who+", then check the answer.";
+  $("tans").hidden=!shown;$("tb1").hidden=me||shown;$("tb2").hidden=!shown;
+  $("tmodal").classList.add("open");
+}
+</script>
+</body>
+</html>

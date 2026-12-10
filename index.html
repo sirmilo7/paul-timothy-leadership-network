@@ -106,6 +106,17 @@ nav .wrap{display:flex;align-items:center;gap:18px;min-height:68px;flex-wrap:wra
 .contact dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 18px;margin:18px 0 0;font-size:18px}
 .contact dt{font-weight:700}.contact dd{margin:0;overflow-wrap:anywhere}
 .contact .logo{width:min(260px,60vw);border-radius:16px}
+.vm{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin:22px 0 6px}
+.vm div{background:linear-gradient(135deg,var(--blue),var(--deep));color:#fff;border-radius:18px;padding:20px 22px}
+.vm .k{font:700 13px Lexend,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#ffb27a}
+.vm p{margin:6px 0 0!important;font:700 20px/1.3 Lexend,sans-serif}
+.weare{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 0;padding:0;list-style:none}
+.weare li{background:var(--tint);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-weight:600;font-size:15px}
+.lists{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px;margin-top:22px}
+.lists>div{border:1px solid var(--line);border-radius:18px;padding:20px 22px}
+.lists ul{margin:8px 0 0;padding-left:20px;columns:2;column-gap:24px}
+.lists li{margin:0 0 6px;break-inside:avoid}
+@media(max-width:420px){.lists ul{columns:1}}
 .draft{display:inline-block;margin-top:16px;font-size:14px;color:var(--soft);border:1px dashed var(--soft);border-radius:10px;padding:6px 10px}
 .theme27{background:radial-gradient(ellipse at 50% 40%,#0b4ea2,#072c66 70%);color:#fff;text-align:center;padding:clamp(40px,6vw,72px) 0;border-top:6px solid var(--orange)}
 .theme27 .t-k{font:800 14px Lexend,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#ffb27a;margin:0}
@@ -155,7 +166,12 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
       <h2>Who we are</h2>
       <p>Our name comes from the Apostle Paul and young Timothy. Paul mentored Timothy, and Timothy went on to teach others. We believe every generation is called to pass faith and leadership to the next.</p>
       <p>Paul-Timothy Leadership Network Inc. is a registered 501(c)(3) nonprofit organization. Through conferences, school outreach, mentoring and family resources, we invest in the leaders of tomorrow.</p>
-      <span class="draft">Draft text: edit this section to describe your mission in your own words.</span>
+      <div class="vm">
+        <div><span class="k">Our vision</span><p>Every saved child impacting their generation.</p></div>
+        <div><span class="k">Our mission</span><p>Reach every child with the gospel to impact their generation.</p></div>
+      </div>
+      <p style="margin-top:16px"><b>We are:</b></p>
+      <ul class="weare" aria-label="We are"><li>International</li><li>Inter-denominational</li><li>Christian</li><li>Independent</li><li>Non-profit</li><li>Non-governmental</li><li>Organization</li></ul>
       <div class="leader">
         <img src="isaac.jpg" alt="Isaac Lawer Martey, Founder and President, in a traditional Ghanaian smock" loading="lazy">
         <div>
@@ -184,6 +200,10 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
       <div class="card"><img src="canopy.jpg" alt="Schoolchildren seated outdoors at an outreach program" loading="lazy"><div><h3>School outreach</h3><p>Visiting schools to teach young people God's Word, good character and the courage to lead.</p></div></div>
       <div class="card"><img src="youth.jpg" alt="Students in uniform listening at a leadership session" loading="lazy"><div><h3>Leadership conferences</h3><p>Bringing pastors, teachers and youth together to train and equip the next generation of leaders.</p></div></div>
       <div class="card"><img src="teaching.jpg" alt="A leader teaching a small group" loading="lazy"><div><h3>Mentoring and family resources</h3><p>Walking with young leaders in the spirit of Paul and Timothy, and giving families tools like Ladders of Faith.</p></div></div>
+    </div>
+    <div class="lists">
+      <div><h3>Our programs</h3><ul><li>School outreach</li><li>Camps</li><li>Bible clubs</li><li>Vacation Bible School</li><li>Sporting activities</li><li>Computer centers</li><li>Social media resources</li><li>And more</li></ul></div>
+      <div><h3>Our activities include</h3><ul><li>Evangelism</li><li>Mentorship</li><li>Counseling</li><li>Career guidance</li><li>Leadership training</li><li>Sponsorship</li><li>And more</li></ul></div>
     </div>
   </div>
 </section>
@@ -310,10 +330,13 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
 <section class="band involve" id="involved">
   <div class="wrap">
     <h2>Get involved</h2>
+    <p style="margin:0;color:var(--soft);font-size:19px">You can join us as a prayer partner, volunteer, donor or resource person.</p>
     <div class="grid3">
-      <div class="card"><h3>Pray</h3><p>Pray for the children, youth and families we serve, and for the leaders mentoring them.</p></div>
+      <div class="card"><h3>Prayer partner</h3><p>Pray for the children, youth and families we serve, and for the leaders mentoring them.</p></div>
+      <div class="card"><h3>Volunteer</h3><p>Help at school outreach, camps, Bible clubs, Vacation Bible School, sporting activities and computer centers. <a href="#contact">Contact us</a> to serve.</p></div>
+      <div class="card"><h3>Donor</h3><p>Online giving is coming soon. Your support will help fund school outreach, leadership training and printed games for churches and schools. To support the work today, <a href="#contact">contact us</a>.</p></div>
+      <div class="card"><h3>Resource person</h3><p>Share your gifts as a speaker, teacher, counselor, mentor or career guide for the young people we reach.</p></div>
       <div class="card"><h3>Play and share</h3><p>Play Ladders of Faith, Steps of Faith and Akosua Wondering with your family, Sunday school or youth group, print the <a href="shop.html#printables">free printables</a>, and share the link with others.</p></div>
-      <div class="card"><h3>Give</h3><p>Online giving is coming soon. Your support will help fund school outreach, leadership training and printed games for churches and schools. To support the work today, <a href="#contact">contact us</a>.</p></div>
     </div>
   </div>
 </section>

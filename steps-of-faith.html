@@ -30,7 +30,8 @@ button:focus-visible,input:focus-visible{outline:4px solid #ffb300;outline-offse
 .footer{text-align:center;color:#eaf4ff;font-size:.8rem;padding:4px 15px 24px}
 .modal{position:fixed;inset:0;background:#03132ddd;display:none;place-items:center;padding:18px;z-index:5}.modal.show{display:grid}.modalbox{max-width:520px;width:100%;max-height:90vh;overflow:auto;background:#fffdf7;border-radius:20px;padding:22px}.modalbox li{margin-bottom:6px}
 @media(max-width:800px){main{grid-template-columns:1fr}.board{gap:3px}.cell{border-radius:7px}.panel{padding:12px}}
-</style></head>
+</style><link rel="manifest" href="steps.webmanifest"><meta name="theme-color" content="#072c66"><link rel="apple-touch-icon" href="icon-steps-180.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Steps of Faith">
+</head>
 <body>
 <header><div style="max-width:1150px;margin:0 auto 8px;text-align:left"><a href="index.html" style="color:#cfe6ff;font-weight:700;text-decoration:none">&larr; Back to Paul–Timothy Leadership Network</a></div><img src="emblem-white.png" alt="" style="width:74px;margin:0 auto 6px;display:block"><div class="brand">PAUL–TIMOTHY LEADERSHIP NETWORK INC.</div><div class="logo">STEPS OF FAITH</div><div class="tag">An Interactive Journey of Faith, Wisdom and Biblical Discovery</div></header>
 <main>
@@ -142,4 +143,5 @@ function poll(){const pads=navigator.getGamepads?navigator.getGamepads():[];for(
 window.addEventListener('gamepadconnected',()=>{usingPad=true;status($('status').innerHTML+' <b>Controller connected.</b>');focusFirst()});
 requestAnimationFrame(poll);
 setupBoard();render();
-</script></body></html>
+</script><script>if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
+</body></html>

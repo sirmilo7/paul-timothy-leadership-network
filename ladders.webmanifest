@@ -1,0 +1,38 @@
+{
+ "id": "play.html",
+ "name": "Ladders of Faith",
+ "short_name": "Ladders",
+ "description": "A family Bible game: climb with good choices and race to Heaven.",
+ "start_url": "play.html",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#0b4ea2",
+ "theme_color": "#0b4ea2",
+ "categories": [
+  "games",
+  "education",
+  "kids"
+ ],
+ "lang": "en",
+ "icons": [
+  {
+   "src": "icon-ladders-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-ladders-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-ladders-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

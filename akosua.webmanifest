@@ -1,0 +1,38 @@
+{
+ "id": "akosua-wondering.html",
+ "name": "Akosua Wondering",
+ "short_name": "Akosua",
+ "description": "A children's adventure from Maryland to Ghana.",
+ "start_url": "akosua-wondering.html",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#ffe7ad",
+ "theme_color": "#ffe7ad",
+ "categories": [
+  "games",
+  "education",
+  "kids"
+ ],
+ "lang": "en",
+ "icons": [
+  {
+   "src": "icon-akosua-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-akosua-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-akosua-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

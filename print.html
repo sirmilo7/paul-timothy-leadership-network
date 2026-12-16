@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Print boards and posters</title>
 <meta name="claude:search" content="Print page for a ministry's family Bible games. Pick a game, a paper size from US Letter to 24 by 36 inch posters, and a layout, then print a full-sheet game board or a display poster. Works in English, French and Spanish.">
-<link rel="icon" href="img/favicon.png">
-<script src="lang/strings.js"></script><script src="lang/lof-data.js"></script><script src="i18n.js"></script>
+<link rel="icon" href="favicon.png">
+<script src="strings.js"></script><script src="lof-data.js"></script><script src="i18n.js"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap">
 <style id="pagecss"></style>
 <style>
@@ -46,7 +46,7 @@ body{margin:0;background:#3a4656;color:#14213a;font:16px/1.5 Nunito,system-ui,sa
 <p class="note" id="note">In the print window, choose the same paper size, set margins to None or Minimum, and turn off headers and footers. For posters, save as PDF and take the file to a print shop.</p>
 <div class="stagewrap"><div id="sheet"></div></div>
 
-<script src="lang/qrcode.js"></script>
+<script src="qrcode.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -163,7 +163,7 @@ function render(){
     s+=`<rect x="0" y="0" width="${PW}" height="${PH}" fill="${G.bg}"/>`;
     // header
     const headH=ih*(G.orient==="landscape"?.2:.16);
-    s+=`<image href="img/emblem-white.png" x="${M}" y="${M+headH*.12}" width="${headH*1.5}" height="${headH*.76}" preserveAspectRatio="xMidYMid meet"/>`;
+    s+=`<image href="emblem-white.png" x="${M}" y="${M+headH*.12}" width="${headH*1.5}" height="${headH*.76}" preserveAspectRatio="xMidYMid meet"/>`;
     s+=`<text x="${M+headH*1.62}" y="${M+headH*.32}" font-family="Nunito" font-weight="800" font-size="${U*2.1}" fill="#cfe6ff" letter-spacing="${U*.25}">PAUL-TIMOTHY LEADERSHIP NETWORK INC.</text>`;
     const ttl=T(G.title),tAvail=iw-headH*1.62,tfs=Math.min(U*(G.orient==="landscape"?9:8),tAvail/(ttl.length*.56));
     s+=`<text x="${M+headH*1.62}" y="${M+headH*.78}" font-family="Baloo 2" font-weight="800" font-size="${tfs}" fill="${G.accent}" stroke="#00000033" stroke-width="${U*.3}" paint-order="stroke">${esc(T(G.title))}</text>`;

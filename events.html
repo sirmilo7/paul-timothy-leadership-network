@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Events · Paul-Timothy Leadership Network</title>
+<meta name="description" content="Upcoming events from Paul-Timothy Leadership Network Inc.: high school Bible clubs in Frederick, Maryland, day and residential camps, Ghana school outreach and leadership conferences, and Sunday school training.">
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700;800&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#07152e);--ink:light-dark(#0f1b2d,#eef3fb);--soft:light-dark(#4a5870,#aab8d0);--blue:#0b4ea2;--deep:#072c66;--sky:#00a3e8;--orange:#f37021;--oranged:#b4500f;--tint:light-dark(#eef5fd,#0d2348);--line:light-dark(#dde6f2,#1d3561);--card:light-dark(#ffffff,#0b1d3d)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lexend,system-ui,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,54px);margin-bottom:12px}
+h2{font-size:clamp(28px,4vw,40px);margin-bottom:10px}
+h3{font-size:21px;margin-bottom:4px}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,16px)}
+.band{padding:clamp(40px,6vw,80px) 0}
+nav{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff;box-shadow:0 2px 12px rgba(0,0,0,.2)}
+nav .wrap{display:flex;align-items:center;gap:18px;min-height:68px;flex-wrap:wrap}
+.brand{font:700 18px/1.1 Lexend,sans-serif;text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:10px}
+.brand img{width:52px;height:auto}
+.links{display:flex;gap:18px;flex-wrap:wrap;font-weight:600}
+.links a{text-decoration:none;opacity:.9;padding:10px 0}
+.links a:hover,.links a[aria-current]{opacity:1;text-decoration:underline}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:999px;font-weight:700;text-decoration:none;background:var(--orange);color:#fff;box-shadow:0 4px 0 var(--oranged)}
+.btn.blue{background:var(--blue);box-shadow:0 4px 0 var(--deep)}
+.btn:focus-visible,.links a:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+nav .give{min-height:40px;padding:0 18px;font-size:15px}
+.hero{background:linear-gradient(135deg,var(--blue),var(--deep));color:#fff;padding:clamp(40px,6vw,72px) 0}
+.hero p{font-size:19px;max-width:62ch;margin:0 0 20px;opacity:.95}
+.hero .row{display:flex;gap:12px;flex-wrap:wrap}
+.lead{color:var(--soft);max-width:65ch;margin:0 0 26px}
+.tint{background:var(--tint)}
+.tag{display:inline-block;font:700 12px Lexend,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--oranged)}
+:root:not([data-theme=light]) .tag{color:light-dark(var(--oranged),#ffb27a)}
+.events{display:grid;gap:22px}
+.ev{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.ev img{width:100%;height:100%;min-height:220px;object-fit:cover}
+.ev .body{padding:22px 26px 26px;display:flex;flex-direction:column;gap:8px}
+.ev p{margin:0;color:var(--soft)}
+.ev dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:6px 0 4px;font-size:16px}
+.ev dt{font-weight:700}.ev dd{margin:0}
+.ev .btn{align-self:flex-start;margin-top:6px}
+.soon{display:inline-block;background:var(--tint);border:1px dashed var(--soft);border-radius:8px;padding:0 8px;font-weight:600;color:var(--soft)}
+.series{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:0;padding:0;list-style:none}
+.series li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.series .date{font:700 13px Lexend,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--blue)}
+:root:not([data-theme=light]) .series .date{color:light-dark(var(--blue),#7cc4ff)}
+.series p{margin:4px 0 0;color:var(--soft);font-size:15.5px}
+.note{border-left:5px solid var(--orange);background:var(--card);border-radius:12px;padding:16px 20px;margin-top:28px;max-width:75ch}
+.note p{margin:6px 0 0}
+footer{background:var(--deep);color:#cfdcf2;font-size:15px;padding:28px 0}
+footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
+@media(max-width:820px){.links{gap:12px;font-size:15px}.ev{grid-template-columns:minmax(0,1fr)}.ev img{min-height:0;aspect-ratio:16/9}}
+</style>
+</head>
+<body>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="emblem-white.png" alt="">Paul-Timothy<br>Leadership Network</a>
+    <div class="links"><a href="index.html">Home</a><a href="devotional.html">Devotional</a><a href="quiz.html">Bible quiz</a><a href="sermons.html">Sermons</a><a href="events.html" aria-current="page">Events</a><a href="index.html#game">Games</a><a href="shop.html">Shop</a><a href="index.html#contact">Contact</a></div>
+    <a class="btn give" href="https://www.zeffy.com/en-US/donation-form/partner-with-paul-timothy-leadership-network-inc" target="_blank" rel="noopener">Give</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>Events</h1>
+    <p>Bible clubs, camps, school outreach and leadership training in Frederick, Maryland and in Ghana. Come and join us, bring your children, or invite us to your church or school.</p>
+    <div class="row"><a class="btn" href="mailto:paultimothyleadershipnetwork@gmail.com?subject=Event%20information">Ask about an event</a><a class="btn blue" href="https://wa.me/12408614177">Message us on WhatsApp</a></div>
+  </div>
+</header>
+
+<!-- HOW TO UPDATE THIS PAGE
+     Each event is one <article class="ev"> block below.
+     Replace each <span class="soon">Date to be announced</span> with the real date, for example: Saturdays, January 9 to March 27, 2027
+     Replace each <span class="soon">Place to be announced</span> with the real place.
+     To add an event, copy a whole <article> block. To hide one, delete its block. -->
+
+<section class="band">
+  <div class="wrap">
+    <h2>Coming up</h2>
+    <p class="lead">Dates and places are added as each event is confirmed. To hear first, follow us on Facebook or email us.</p>
+    <div class="events">
+
+      <article class="ev" id="bible-clubs">
+        <img src="megaphone.jpg" alt="Speaking with students at a school outreach" loading="lazy">
+        <div class="body">
+          <span class="tag">Frederick, Maryland · High school students</span>
+          <h3>After-school Bible clubs</h3>
+          <p>Student-led Bible clubs at Frederick County high schools: Bible study, prayer and friendship after school. We give students free Bible studies, games and ideas to start and run their own club.</p>
+          <dl>
+            <dt>When</dt><dd><span class="soon">Date to be announced</span></dd>
+            <dt>Where</dt><dd><span class="soon">Place to be announced</span></dd>
+            <dt>Who</dt><dd>High school students</dd>
+          </dl>
+          <a class="btn" href="mailto:paultimothyleadershipnetwork@gmail.com?subject=Bible%20club%20at%20my%20school">Start a club at your school</a>
+        </div>
+      </article>
+
+      <article class="ev" id="camps">
+        <img src="canopy.jpg" alt="Schoolchildren seated outdoors at an outreach program" loading="lazy">
+        <div class="body">
+          <span class="tag">Children and youth</span>
+          <h3>Day and residential camps</h3>
+          <p>Days full of Bible stories, worship, games, leadership lessons and new friends. Day camps run during school holidays, and residential camps give young people a few days away to grow in faith together.</p>
+          <dl>
+            <dt>When</dt><dd><span class="soon">Date to be announced</span></dd>
+            <dt>Where</dt><dd><span class="soon">Place to be announced</span></dd>
+            <dt>Who</dt><dd>Children and youth</dd>
+          </dl>
+          <a class="btn" href="mailto:paultimothyleadershipnetwork@gmail.com?subject=Camp%20information">Get camp news</a>
+        </div>
+      </article>
+
+      <article class="ev" id="ghana-outreach">
+        <img src="schoolyard.jpg" alt="School outreach: students gather in the schoolyard" loading="lazy">
+        <div class="body">
+          <span class="tag">Ghana · First cycle and middle schools</span>
+          <h3>Ghana school outreach</h3>
+          <p>Our team in Ghana visits schools to teach young people God's Word, good character and the courage to lead. Partners can pray, give, or travel with us.</p>
+          <dl>
+            <dt>When</dt><dd><span class="soon">Date to be announced</span></dd>
+            <dt>Where</dt><dd><span class="soon">Place to be announced</span></dd>
+            <dt>Who</dt><dd>Pupils, teachers and partner churches</dd>
+          </dl>
+          <a class="btn" href="https://www.zeffy.com/en-US/donation-form/partner-with-paul-timothy-leadership-network-inc" target="_blank" rel="noopener">Support the outreach</a>
+        </div>
+      </article>
+
+      <article class="ev" id="conference">
+        <img src="hall.jpg" alt="A full hall of ministers, leaders and young people at a Paul-Timothy Leadership Network conference" loading="lazy">
+        <div class="body">
+          <span class="tag">Ghana · Pastors, teachers and youth</span>
+          <h3>Leadership conference</h3>
+          <p>Pastors, teachers and young people come together to be trained and equipped to lead the next generation, in the spirit of Paul and Timothy.</p>
+          <dl>
+            <dt>When</dt><dd><span class="soon">Date to be announced</span></dd>
+            <dt>Where</dt><dd><span class="soon">Place to be announced</span></dd>
+            <dt>Who</dt><dd>Church leaders, teachers and youth</dd>
+          </dl>
+          <a class="btn" href="mailto:paultimothyleadershipnetwork@gmail.com?subject=Leadership%20conference">Ask about the conference</a>
+        </div>
+      </article>
+
+      <article class="ev" id="training">
+        <img src="teaching.jpg" alt="A leader teaching a small group" loading="lazy">
+        <div class="body">
+          <span class="tag">Churches · Sunday school and youth leaders</span>
+          <h3>Sunday school and youth leader training</h3>
+          <p>A training session for Sunday school teachers and youth leaders: how to teach the Bible to children, run a youth meeting, and use our family Bible games in class.</p>
+          <dl>
+            <dt>When</dt><dd><span class="soon">Date to be announced</span></dd>
+            <dt>Where</dt><dd><span class="soon">Place to be announced</span></dd>
+            <dt>Who</dt><dd>Sunday school teachers and youth leaders</dd>
+          </dl>
+          <a class="btn" href="mailto:paultimothyleadershipnetwork@gmail.com?subject=Training%20for%20our%20church">Book a training for your church</a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="band tint" id="series">
+  <div class="wrap">
+    <span class="tag">2027 theme · Nehemiah 2:18</span>
+    <h2>Rebuilding the Walls sermon series</h2>
+    <p class="lead">"Let us rise up and build." Watch each message on our <a href="sermons.html">sermons page</a> and follow along with the <a href="devotional.html">weekly devotional</a>.</p>
+    <ol class="series">
+      <li><span class="date">Sunday, January 10</span><h3>Start With a Burden</h3><p>Nehemiah 1</p></li>
+      <li><span class="date">Sunday, January 17</span><h3>Let Us Rise Up and Build</h3><p>Nehemiah 2</p></li>
+      <li><span class="date">Sunday, January 24</span><h3>A Mind to Work</h3><p>Nehemiah 4</p></li>
+      <li><span class="date">Sunday, January 31</span><h3>I Am Doing a Great Work</h3><p>Nehemiah 6</p></li>
+    </ol>
+    <div class="note"><strong>Invite us</strong><p>Would you like us to bring a Bible club, a camp day, a training session or our family Bible games to your church or school? <a href="mailto:paultimothyleadershipnetwork@gmail.com?subject=Invitation">Email us</a> or call <a href="tel:+12404229126">+1 (240) 422-9126</a>.</p></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Paul-Timothy Leadership Network Inc. A registered 501(c)(3) nonprofit organization.</span>
+    <span><a href="index.html">Home</a> · <a href="sermons.html">Sermons</a> · <a href="quiz.html">Bible quiz</a> · <a href="bible-printables.html">Bible printables</a> · <a href="privacy.html">Privacy policy</a></span>
+  </div>
+</footer>
+</body>
+</html>

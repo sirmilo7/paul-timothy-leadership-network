@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weekly Bible Quiz · Paul-Timothy Leadership Network</title>
+<meta name="description" content="A free weekly Bible quiz from Paul-Timothy Leadership Network Inc.: ten new questions every Monday for children, youth, families, Sunday schools and youth groups.">
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700;800&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#07152e);--ink:light-dark(#0f1b2d,#eef3fb);--soft:light-dark(#4a5870,#aab8d0);--blue:#0b4ea2;--deep:#072c66;--sky:#00a3e8;--orange:#f37021;--oranged:#b4500f;--acc:light-dark(#b4500f,#ffb27a);--tint:light-dark(#eef5fd,#0d2348);--warm:light-dark(#fff6ec,#1a2440);--line:light-dark(#dde6f2,#1d3561);--card:light-dark(#ffffff,#0b1d3d);--ok:light-dark(#16864a,#5fd08f);--no:light-dark(#c0392b,#ff8a7a)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lexend,system-ui,sans-serif;line-height:1.12;text-wrap:balance;margin:0}
+a{color:inherit}
+.wrap{max-width:900px;margin:0 auto;padding:0 max(5vw,16px)}
+nav{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff;box-shadow:0 2px 12px rgba(0,0,0,.2)}
+nav .wrap{display:flex;align-items:center;gap:18px;min-height:68px;flex-wrap:wrap;max-width:1180px}
+.brand{font:700 18px/1.1 Lexend,sans-serif;text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:10px}
+.brand img{width:52px;height:auto}
+.links{display:flex;gap:18px;flex-wrap:wrap;font-weight:600}
+.links a{text-decoration:none;opacity:.9;padding:10px 0}
+.links a:hover,.links a[aria-current]{opacity:1;text-decoration:underline}
+.links a:focus-visible,.btn:focus-visible,.opt:focus-visible,select:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:999px;font-weight:700;text-decoration:none;background:var(--orange);color:#fff;box-shadow:0 4px 0 var(--oranged);border:0;font-size:16px;cursor:pointer;font-family:inherit}
+.btn.blue{background:var(--blue);box-shadow:0 4px 0 var(--deep)}
+.btn.green{background:#16864a;box-shadow:0 4px 0 #0d5a31}
+nav .give{min-height:40px;padding:0 18px;font-size:15px}
+.hero{background:linear-gradient(135deg,var(--blue),var(--deep));color:#fff;padding:clamp(36px,5vw,60px) 0}
+.hero h1{font-size:clamp(32px,5vw,50px);margin-bottom:8px}
+.hero p{margin:0;max-width:60ch;opacity:.95}
+.band{padding:clamp(32px,5vw,64px) 0}
+.kick{font:800 13px Lexend,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+.quiz{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(22px,4vw,40px);box-shadow:0 10px 30px rgba(7,44,102,.08)}
+.quiz h2{font-size:clamp(26px,4vw,38px);margin:6px 0 6px}
+.meta{color:var(--soft);font-weight:600;margin:0 0 18px}
+.bar{height:10px;background:var(--tint);border-radius:999px;overflow:hidden;margin:4px 0 22px}
+.bar i{display:block;height:100%;background:var(--orange);border-radius:999px;transition:width .3s}
+.q{font:700 clamp(21px,2.6vw,26px)/1.3 Lexend,sans-serif;margin:0 0 18px}
+.opts{display:grid;gap:12px}
+.opt{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:12px;align-items:center;min-height:56px;padding:12px 18px;border-radius:14px;background:var(--tint);border:2px solid transparent;font-weight:600}
+.opt b{display:inline-grid;place-items:center;flex:none;width:32px;height:32px;border-radius:50%;background:var(--blue);color:#fff;font:700 15px Lexend,sans-serif}
+.opt:hover:not([disabled]){border-color:var(--sky)}
+.opt[disabled]{cursor:default}
+.opt.right{border-color:var(--ok);background:light-dark(#e3f6ea,#0f3a26)}
+.opt.right b{background:#16864a}
+.opt.wrong{border-color:var(--no);background:light-dark(#fde8e5,#3d1a1a)}
+.opt.wrong b{background:#c0392b}
+.fb{margin:18px 0 0;padding:14px 18px;border-radius:14px;background:var(--warm);border-left:6px solid var(--orange)}
+.fb strong{font-family:Lexend,sans-serif}
+.fb small{display:block;color:var(--soft);font-weight:600;margin-top:4px}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.score{font:800 clamp(48px,9vw,84px)/1 Lexend,sans-serif;color:var(--orange);margin:12px 0 6px}
+.review{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px}
+.review li{background:var(--tint);border-radius:12px;padding:10px 14px;font-size:16px}
+.review li span{font-weight:700}
+.review .y span{color:var(--ok)}.review .n span{color:var(--no)}
+.side{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:28px}
+.box{background:var(--tint);border-radius:16px;padding:18px 20px}
+.box h3{font-size:18px;margin-bottom:6px}
+.box p{margin:0;color:var(--soft);font-size:16.5px}
+select{font:inherit;font-size:16px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);max-width:100%;margin-top:8px}
+footer{background:var(--deep);color:#cfdcf2;font-size:15px;padding:28px 0}
+footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap;max-width:1180px}
+@media(max-width:820px){.links{gap:12px;font-size:15px}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="emblem-white.png" alt="">Paul-Timothy<br>Leadership Network</a>
+    <div class="links"><a href="index.html">Home</a><a href="devotional.html">Devotional</a><a href="quiz.html" aria-current="page">Bible quiz</a><a href="sermons.html">Sermons</a><a href="events.html">Events</a><a href="index.html#game">Games</a><a href="shop.html">Shop</a><a href="index.html#contact">Contact</a></div>
+    <a class="btn give" href="https://www.zeffy.com/en-US/donation-form/partner-with-paul-timothy-leadership-network-inc" target="_blank" rel="noopener">Give</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>Weekly Bible quiz</h1>
+    <p>Ten new questions every Monday. Play on your own, with your family, or with your whole Sunday school class or youth group. Answers come from the King James Version.</p>
+  </div>
+</header>
+
+<main class="band">
+  <div class="wrap">
+    <section class="quiz" id="quiz" aria-live="polite"></section>
+    <div class="side">
+      <div class="box"><h3>Play as a group</h3><p>Put the quiz on a TV or projector, split into teams and take turns answering. Keep score on a whiteboard.</p></div>
+      <div class="box"><h3>Look it up</h3><p>Every answer shows its Bible reference. Open your Bible and read the verse together after each question.</p></div>
+      <div class="box"><h3>Past quizzes</h3><p>Missed a week? Pick an earlier quiz.</p><label for="pick" style="position:absolute;left:-9999px">Choose a quiz</label><select id="pick"></select></div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Paul-Timothy Leadership Network Inc. A registered 501(c)(3) nonprofit organization.</span>
+    <span><a href="index.html">Home</a> · <a href="devotional.html">Weekly devotional</a> · <a href="bible-printables.html">Bible printables</a> · <a href="steps-of-faith.html">Play Steps of Faith</a> · <a href="privacy.html">Privacy policy</a></span>
+  </div>
+</footer>
+
+<script>
+/* Quiz sets. A new set starts each Monday, beginning Monday 14 December 2026, and the list repeats after the last set.
+   To add a week, copy a set and change its title and questions.
+   Each question: [question, [four choices], number of the right choice counting from 0, Bible reference] */
+const START="2026-12-14";
+const SETS=[
+{title:"Paul and Timothy",qs:[
+ ["What was the name of Timothy's grandmother?",["Lydia","Lois","Priscilla","Martha"],1,"2 Timothy 1:5"],
+ ["What was the name of Timothy's mother?",["Eunice","Dorcas","Mary","Rhoda"],0,"2 Timothy 1:5"],
+ ["In which town did Paul find young Timothy?",["Rome","Jerusalem","Lystra","Corinth"],2,"Acts 16:1"],
+ ["What did Paul call Timothy?",["My servant","My own son in the faith","My teacher","My fellow prisoner"],1,"1 Timothy 1:2"],
+ ["Finish the verse: \u201cLet no man despise thy ___.\u201d",["name","youth","work","home"],1,"1 Timothy 4:12"],
+ ["Since when had Timothy known the holy scriptures?",["Since he met Paul","Since he became a pastor","From a child","Since he was in prison"],2,"2 Timothy 3:15"],
+ ["\u201cAll scripture is given by ___.\u201d",["inspiration of God","the prophets","the apostles","the elders"],0,"2 Timothy 3:16"],
+ ["What was Paul's name before he followed Jesus?",["Simon","Silas","Saul","Stephen"],2,"Acts 13:9"],
+ ["Where was Paul travelling when a light from heaven shone around him?",["Damascus","Egypt","Babylon","Nineveh"],0,"Acts 9:3"],
+ ["\u201cI have fought a good fight, I have finished my course, I have kept the ___.\u201d",["law","faith","peace","promise"],1,"2 Timothy 4:7"]]},
+{title:"The first Christmas",qs:[
+ ["In which town was Jesus born?",["Nazareth","Jerusalem","Bethlehem","Capernaum"],2,"Matthew 2:1"],
+ ["Which angel told Mary she would have a son?",["Michael","Gabriel","Raphael","No angel told her"],1,"Luke 1:26-31"],
+ ["Where did Mary lay baby Jesus?",["In a basket","In a manger","In a boat","In a palace bed"],1,"Luke 2:7"],
+ ["Why did Mary lay Him there?",["It was warmer","There was no room for them in the inn","The shepherds asked her to","The king ordered it"],1,"Luke 2:7"],
+ ["Who were keeping watch over their flock by night when the angel appeared?",["Fishermen","Soldiers","Shepherds","Farmers"],2,"Luke 2:8-9"],
+ ["What led the wise men to Jesus?",["A star","A cloud","A dream","A river"],0,"Matthew 2:2, 9"],
+ ["Which gifts did the wise men bring?",["Gold, silver and bronze","Bread, fish and wine","Gold, frankincense and myrrh","Lambs, doves and oil"],2,"Matthew 2:11"],
+ ["Which king wanted to find the young child to destroy Him?",["David","Herod","Pharaoh","Saul"],1,"Matthew 2:13"],
+ ["What does the name Emmanuel mean?",["Prince of Peace","God with us","Son of David","Saviour of all"],1,"Matthew 1:23"],
+ ["What was the name of Mary's husband?",["Joseph","Zacharias","Simeon","Joachim"],0,"Matthew 1:18-19"]]},
+{title:"Rebuilding the Walls: Nehemiah",qs:[
+ ["What was Nehemiah's job in the king's palace?",["Baker","Cupbearer","Guard","Scribe"],1,"Nehemiah 1:11"],
+ ["Which king did Nehemiah serve?",["Nebuchadnezzar","Darius","Artaxerxes","Cyrus"],2,"Nehemiah 2:1"],
+ ["The walls of which city were broken down?",["Babylon","Jericho","Jerusalem","Samaria"],2,"Nehemiah 1:3"],
+ ["What did Nehemiah do when he first heard the bad news?",["He packed for the trip","He wept, fasted and prayed","He wrote to the king","He gathered an army"],1,"Nehemiah 1:4"],
+ ["The wall rose quickly, \u201cfor the people had a mind to ___.\u201d",["rest","work","fight","sing"],1,"Nehemiah 4:6"],
+ ["How many days did it take to finish the wall?",["7","40","52","100"],2,"Nehemiah 6:15"],
+ ["While they built, what did the builders hold in their other hand?",["A trumpet","A weapon","A scroll","A lamp"],1,"Nehemiah 4:17"],
+ ["Which two men laughed at the builders and mocked them?",["Sanballat and Tobiah","Ezra and Mordecai","Haman and Hegai","Gog and Magog"],0,"Nehemiah 2:19"],
+ ["Finish Nehemiah's answer: \u201cI am doing a great work, so that I ___.\u201d",["need more help","cannot come down","will be rewarded","am very tired"],1,"Nehemiah 6:3"],
+ ["Who read the book of the law to all the people?",["Nehemiah","Ezra","Jeremiah","Daniel"],1,"Nehemiah 8:2-3"]]},
+{title:"Heroes of the Old Testament",qs:[
+ ["Who built the ark?",["Abraham","Noah","Moses","Adam"],1,"Genesis 6:13-14"],
+ ["Who led Israel across the Jordan River after Moses died?",["Aaron","Caleb","Joshua","Samuel"],2,"Joshua 1:1-2"],
+ ["Which judge defeated the Midianites with 300 men, trumpets, pitchers and lamps?",["Samson","Gideon","Deborah","Jephthah"],1,"Judges 7:7, 16"],
+ ["Who said, \u201cWhither thou goest, I will go\u201d?",["Ruth","Naomi","Esther","Hannah"],0,"Ruth 1:16"],
+ ["Which boy heard God call his name at night in the temple?",["David","Joseph","Samuel","Isaac"],2,"1 Samuel 3:4"],
+ ["How many smooth stones did David choose before he faced Goliath?",["One","Three","Five","Seven"],2,"1 Samuel 17:40"],
+ ["Which queen said, \u201cIf I perish, I perish\u201d?",["Jezebel","Esther","Vashti","The queen of Sheba"],1,"Esther 4:16"],
+ ["Who were thrown into the burning fiery furnace?",["Peter, James and John","Shadrach, Meshach and Abednego","Moses, Aaron and Hur","Noah, Shem and Ham"],1,"Daniel 3:20-23"],
+ ["Which prophet was fed by ravens?",["Elijah","Jonah","Isaiah","Elisha"],0,"1 Kings 17:4-6"],
+ ["Who was sold by his brothers and later became a ruler in Egypt?",["Benjamin","Judah","Joseph","Reuben"],2,"Genesis 37:28; 41:41"]]},
+{title:"The life of Jesus",qs:[
+ ["Who baptized Jesus?",["Peter","John the Baptist","Andrew","Nicodemus"],1,"Matthew 3:13"],
+ ["In which river was Jesus baptized?",["The Nile","The Euphrates","The Jordan","The Tigris"],2,"Matthew 3:13"],
+ ["What was the first miracle of Jesus, at a wedding in Cana?",["Healing a blind man","Turning water into wine","Calming a storm","Feeding 5,000"],1,"John 2:1-11"],
+ ["What did Jesus use to feed five thousand men?",["Seven loaves and a few fish","Five loaves and two fishes","Twelve baskets of bread","Manna from heaven"],1,"Matthew 14:17-21"],
+ ["Which disciple walked on the water toward Jesus?",["John","Thomas","Peter","Judas"],2,"Matthew 14:29"],
+ ["In the parable, who stopped to help the wounded man?",["A priest","A Levite","A Samaritan","A soldier"],2,"Luke 10:33"],
+ ["Which short man climbed a sycamore tree to see Jesus?",["Zacchaeus","Lazarus","Bartimaeus","Matthew"],0,"Luke 19:2-4"],
+ ["\u201cOur Father which art in ___.\u201d",["Jerusalem","heaven","glory","the temple"],1,"Matthew 6:9"],
+ ["How many disciples did Jesus choose to be with Him?",["Seven","Ten","Twelve","Seventy"],2,"Mark 3:14"],
+ ["On which day did Jesus rise from the dead?",["The first day","The third day","The seventh day","The fortieth day"],1,"1 Corinthians 15:4"]]},
+{title:"Wisdom and character",qs:[
+ ["Which of these is NOT part of the fruit of the Spirit?",["Love","Joy","Riches","Peace"],2,"Galatians 5:22-23"],
+ ["Which son of David asked God for wisdom?",["Absalom","Solomon","Nathan","Amnon"],1,"1 Kings 3:9"],
+ ["\u201cA soft answer turneth away ___.\u201d",["friends","wrath","trouble","sorrow"],1,"Proverbs 15:1"],
+ ["\u201cGo to the ___, thou sluggard; consider her ways, and be wise.\u201d",["bee","ant","eagle","lion"],1,"Proverbs 6:6"],
+ ["What did Jesus call the first and great commandment?",["Keep the sabbath","Love the Lord thy God with all thy heart","Honour thy father and mother","Thou shalt not steal"],1,"Matthew 22:37-38"],
+ ["In 1 Corinthians 13 in the King James Version, which word is used for love?",["Kindness","Charity","Mercy","Grace"],1,"1 Corinthians 13:4"],
+ ["\u201cChildren, obey your ___ in the Lord: for this is right.\u201d",["teachers","parents","leaders","elders"],1,"Ephesians 6:1"],
+ ["James says every man should be swift to ___.",["speak","hear","answer","judge"],1,"James 1:19"],
+ ["\u201cThe fear of the LORD is the beginning of ___.\u201d",["knowledge","riches","honour","strength"],0,"Proverbs 1:7"],
+ ["\u201cWhatsoever ye would that men should do to you, do ye even so to ___.\u201d",["your family","them","your friends","the poor"],1,"Matthew 7:12"]]}
+];
+
+{
+  const pad=n=>String(n).padStart(2,"0");
+  const t=new Date(),today=t.getFullYear()+"-"+pad(t.getMonth()+1)+"-"+pad(t.getDate());
+  const days=Math.floor((new Date(today+"T12:00:00")-new Date(START+"T12:00:00"))/864e5);
+  const week=Math.max(0,Math.floor(days/7));
+  const monday=w=>{const d=new Date(START+"T12:00:00");d.setDate(d.getDate()+w*7);return d};
+  const nice=d=>d.toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric"});
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const box=document.getElementById("quiz"),pick=document.getElementById("pick");
+  let w=week,set,i,score,answers;
+
+  // past quizzes: this week and up to the five weeks before it
+  for(let k=week;k>=Math.max(0,week-5);k--){const o=document.createElement("option");o.value=k;o.textContent=(k===week?"This week: ":"Week of "+nice(monday(k))+": ")+SETS[k%SETS.length].title;pick.appendChild(o)}
+  pick.onchange=()=>{w=+pick.value;intro();box.scrollIntoView({behavior:"smooth"})};
+
+  const bestKey=k=>"pt-quiz-best-"+k;
+  const getBest=k=>{try{return localStorage.getItem(bestKey(k))}catch(e){return null}};
+
+  function intro(){
+    set=SETS[w%SETS.length];
+    const best=getBest(w);
+    box.innerHTML='<div class="kick">'+(w===week?"This week\u2019s quiz":"Past quiz")+' \u00b7 week of '+nice(monday(w))+'</div><h2>'+esc(set.title)+'</h2><p class="meta">'+set.qs.length+' questions'+(best!==null?' \u00b7 your best score: '+best+' of '+set.qs.length:'')+'</p><p style="margin:0 0 6px;max-width:60ch">Pick the answer you think is right. You will see the right answer and the Bible verse after each question.</p><div class="row"><button class="btn" id="go">Start the quiz</button></div>';
+    document.getElementById("go").onclick=start;
+  }
+  function start(){i=0;score=0;answers=[];ask()}
+  function ask(){
+    const [q,opts]=set.qs[i];
+    box.innerHTML='<div class="kick">'+esc(set.title)+'</div><p class="meta" style="margin:6px 0 6px">Question '+(i+1)+' of '+set.qs.length+' \u00b7 Score: '+score+'</p><div class="bar"><i style="width:'+(i/set.qs.length*100)+'%"></i></div><p class="q">'+esc(q)+'</p><div class="opts">'+opts.map((o,k)=>'<button class="opt" data-k="'+k+'"><b>'+"ABCD"[k]+'</b>'+esc(o)+'</button>').join("")+'</div><div id="fb"></div>';
+    box.querySelectorAll(".opt").forEach(b=>b.onclick=()=>answer(+b.dataset.k));
+    box.querySelector(".opt").focus({preventScroll:true});
+  }
+  function answer(k){
+    const [q,opts,right,ref]=set.qs[i],ok=k===right;
+    if(ok)score++;
+    answers.push(ok);
+    box.querySelectorAll(".opt").forEach((b,n)=>{b.disabled=true;if(n===right)b.classList.add("right");else if(n===k)b.classList.add("wrong")});
+    const last=i===set.qs.length-1;
+    document.getElementById("fb").innerHTML='<div class="fb"><strong>'+(ok?"Well done!":"Not quite.")+'</strong> The answer is '+esc(opts[right])+'.<small>Read it in '+esc(ref)+' (KJV)</small></div><div class="row"><button class="btn blue" id="next">'+(last?"See my score":"Next question")+'</button></div>';
+    const nx=document.getElementById("next");nx.onclick=()=>{i++;last?done():ask()};nx.focus({preventScroll:true});
+  }
+  function done(){
+    const n=set.qs.length,best=getBest(w);
+    if(best===null||score>+best){try{localStorage.setItem(bestKey(w),score)}catch(e){}}
+    const word=score===n?"Perfect score! Praise God!":score>=n*.7?"Great job! You know your Bible.":score>=n*.4?"Good effort! Keep reading.":"Keep going! Every week you will learn more.";
+    const url=location.href.split("#")[0].split("?")[0];
+    const msg="I scored "+score+" out of "+n+" on this week's Bible quiz, \u201c"+set.title+"\u201d, from Paul-Timothy Leadership Network. Can you beat me? "+url;
+    box.innerHTML='<div class="kick">Your score</div><h2>'+esc(set.title)+'</h2><p class="score">'+score+' / '+n+'</p><p style="margin:0;font-weight:700">'+word+'</p>'+
+      '<ul class="review">'+set.qs.map((x,k)=>'<li class="'+(answers[k]?"y":"n")+'"><span>'+(answers[k]?"\u2713":"\u2717")+'</span> '+esc(x[0])+' <b>'+esc(x[1][x[2]])+'</b> <small style="color:var(--soft)">('+esc(x[3])+')</small></li>').join("")+'</ul>'+
+      '<div class="row"><button class="btn" id="again">Play again</button><a class="btn green" href="https://wa.me/?text='+encodeURIComponent(msg)+'" target="_blank" rel="noopener">Challenge a friend on WhatsApp</a><a class="btn blue" href="devotional.html">Read this week\u2019s devotional</a></div>'+
+      '<p class="meta" style="margin-top:18px">A new quiz comes out every Monday.</p>';
+    document.getElementById("again").onclick=start;
+  }
+  intro();
+}
+</script>
+</body>
+</html>

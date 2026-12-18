@@ -1,11 +1,10 @@
 <!doctype html>
-<html lang="en" data-ak="en">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}img{max-width:100%}</style>
 <title>Akosua Wondering</title>
-<script src="strings.js"></script><script src="i18n.js"></script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -246,7 +245,6 @@ label{display:grid;gap:4px;font-weight:600;font-size:15px}
       <span class="brand">Akosua Wondering</span>
       <button class="btn small" data-act="map">Map</button>
       <button class="btn small" data-act="book">Names</button>
-      <span data-lang-slot></span>
       <button class="btn small" data-act="menu">Menu</button>
     </div>
     <div class="traits" id="traits"></div>
@@ -1086,7 +1084,7 @@ function tripPlay(){
   $("#stage").innerHTML=h}
 function tripEnd(){
   const t=T.t,n=t.stops.length,win=T.clues.length>=3,max=n*5,rank=T.pts>=max*.8?"Master Explorer":T.pts>=max*.55?"Trail Blazer":"Junior Explorer";
-  const letters=t.id==="world"?`<div class="letters">${t.stops.map((s,i)=>`<span>${T.clues.some(c=>String(c).slice(-2)==="HOME"[i]+".")?"HOME"[i]:"?"}</span>`).join("")}</div>`:"";
+  const letters=t.id==="world"?`<div class="letters">${t.stops.map((s,i)=>`<span>${T.clues.includes("The letter "+"HOME"[i])?"HOME"[i]:"?"}</span>`).join("")}</div>`:"";
   $("#stage").innerHTML=`<div class="story"><div class="place"><span>${t.title}</span> · The reveal</div><h1 class="stitle">${win?"Mystery solved!":"Almost there"}</h1>${letters}${(win?t.win:t.part).map(x=>para(x,false)).join("")}
    <div class="feed good"><b>${rank}</b> You earned ${T.pts} of ${max} points and found ${T.clues.length} of ${n} clues.</div>
    <h3>Your clues</h3><ul>${T.clues.map(c=>`<li>${c}</li>`).join("")||"<li>None this time. Try again!</li>"}</ul>
@@ -1881,7 +1879,7 @@ function tReveal(){
 function tEnd(){
   const t=T.t,n=t.stops.length,max=n*5,rank=T.pts>=max*.8?"Master Explorer":T.pts>=max*.55?"Trail Blazer":"Junior Explorer";
   G.wait=true;akMood("yay");fx("🏆",(G.ax+40)/6.4);
-  const letters=t.id==="world"?`<div class="letters">${t.stops.map((s,i)=>`<span>${T.clues.some(c=>String(c).slice(-2)==="HOME"[i]+".")?"HOME"[i]:"?"}</span>`).join("")}</div>`:"";
+  const letters=t.id==="world"?`<div class="letters">${t.stops.map((s,i)=>`<span>${T.clues.includes("The letter "+"HOME"[i])?"HOME"[i]:"?"}</span>`).join("")}</div>`:"";
   dbox(`<span class="dname">🏆 ${rank}</span>${letters}<div class="dtext">You earned ${T.pts} of ${max} points and found ${T.clues.length} of ${n} clues.</div><div class="res">${T.clues.map(c=>`<div><b>🔍</b><span>${c}</span></div>`).join("")}</div><div class="row-btns"><button class="btn primary" data-trip="${t.id}">Play again</button><button class="btn" data-act="trips">More trips</button><button class="btn" data-act="ideasbox">Suggestion Box</button></div>`,"good")}
 function quizPlay(){
   const B=[{t:"title",top:"Quick Quiz",title:`${QZ.list.length} questions about the world`,travel:""}];QZ.list.forEach((q,k)=>B.push({t:"qq",k}));B.push({t:"qend"});
@@ -1968,6 +1966,5 @@ document.addEventListener("keydown",e=>{
 $("#modal").addEventListener("click",e=>{if(e.target.id==="modal"){Q=[];$("#modal").hidden=true}});
 S=fresh();title();
 </script>
-<script>{const top=document.getElementById("top"),slot=document.querySelector("[data-lang-slot]");const place=()=>{const box=document.querySelector(".pt-lang");if(!box)return;if(top.hidden){box.classList.add("pt-float");document.documentElement.appendChild(box)}else{box.classList.remove("pt-float");slot.appendChild(box)}};new MutationObserver(place).observe(top,{attributes:true,attributeFilter:["hidden"]});document.addEventListener("DOMContentLoaded",()=>setTimeout(place,0));setTimeout(place,300)}</script>
 
 </html>

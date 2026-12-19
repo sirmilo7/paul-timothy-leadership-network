@@ -96,6 +96,7 @@ button.grace{background:#8a3fd1;color:#fff;box-shadow:0 4px 0 #5a2290}
 .wait{color:var(--soft);font-weight:700;margin:0 0 6px}
 .you{font-size:12px;font-weight:800;background:var(--gold);color:#3a2306;border-radius:6px;padding:1px 6px;margin-left:6px}
 </style>
+<link rel="manifest" href="ladders.webmanifest"><meta name="theme-color" content="#0b4ea2"><link rel="apple-touch-icon" href="icon-ladders-180.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladders of Faith">
 </head>
 <body>
 <div class="band"><div class="wrap">
@@ -460,5 +461,6 @@ function showTrivia(){
   $("tmodal").classList.add("open");
 }
 </script>
+<script>if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
 </body>
 </html>

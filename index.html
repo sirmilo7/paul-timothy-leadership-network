@@ -131,13 +131,38 @@ nav .give{min-height:40px;padding:0 18px;font-size:15px}
 .btn.blue{background:var(--blue);box-shadow:0 4px 0 var(--deep)}
 @media(max-width:820px){.today .wrap,.watch .wrap{grid-template-columns:minmax(0,1fr)}.today .sun{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.gal img{transition:none}}
+/* added back Dec 2026: theme, vision/mission, programs, apps */
+.vm{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin:22px 0 6px}
+.vm div{background:linear-gradient(135deg,var(--blue),var(--deep));color:#fff;border-radius:18px;padding:20px 22px}
+.vm .k{font:700 13px Lexend,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#ffb27a}
+.vm p{margin:6px 0 0!important;font:700 20px/1.3 Lexend,sans-serif}
+.weare{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 0;padding:0;list-style:none}
+.weare li{background:var(--tint);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-weight:600;font-size:15px}
+.lists{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px;margin-top:22px}
+.lists>div{border:1px solid var(--line);border-radius:18px;padding:20px 22px}
+.lists ul{margin:8px 0 0;padding-left:20px;columns:2;column-gap:24px}
+.lists li{margin:0 0 6px;break-inside:avoid}
+@media(max-width:420px){.lists ul{columns:1}}
+.apps{background:var(--tint)}
+.appgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:18px;margin:22px 0}
+.app{display:flex;align-items:center;gap:14px;background:light-dark(#fff,#0b1d3d);border-radius:18px;padding:14px;text-decoration:none;border:1px solid var(--line)}
+.app img{width:64px;height:64px;border-radius:16px;flex:none}
+.app b{display:block;font:700 17px Lexend,sans-serif}.app span{font-size:14px;color:var(--soft)}
+.howto{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.howto div{border-left:5px solid var(--orange);background:light-dark(#fff,#0b1d3d);border-radius:12px;padding:14px 18px}
+.howto ol{margin:6px 0 0;padding-left:20px}
+.theme27{background:radial-gradient(ellipse at 50% 40%,#0b4ea2,#072c66 70%);color:#fff;text-align:center;padding:clamp(40px,6vw,72px) 0;border-top:6px solid var(--orange)}
+.theme27 .t-k{font:800 14px Lexend,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#ffb27a;margin:0}
+.theme27 h2{font:900 clamp(40px,8vw,92px)/1 Lexend,sans-serif;color:#ffd65b;text-transform:uppercase;margin:12px 0 18px;letter-spacing:.02em}
+.theme27 blockquote{margin:0 auto 26px;max-width:46ch;font-size:clamp(18px,2.2vw,23px);font-style:italic;font-weight:600}
+.theme27 cite{display:block;margin-top:10px;font:800 15px Lexend,sans-serif;font-style:normal;letter-spacing:.12em;color:#f37021}
 </style>
 </head>
 <body>
 <nav aria-label="Main">
   <div class="wrap">
     <a class="brand" href="#top"><img src="emblem-white.png" alt="">Paul-Timothy<br>Leadership Network</a>
-    <div class="links"><a href="#about">About</a><a href="#game">Games</a><a href="devotional.html">Devotional</a><a href="quiz.html">Bible quiz</a><a href="#watch">Videos</a><a href="events.html">Events</a><a href="bible-printables.html">Printables</a><a href="#involved">Get involved</a><a href="#contact">Contact</a></div><span data-lang-slot></span><a class="btn give" href="https://www.zeffy.com/en-US/donation-form/partner-with-paul-timothy-leadership-network-inc" target="_blank" rel="noopener">Give</a>
+    <div class="links"><a href="#about">About</a><a href="#game">Games</a><a href="devotional.html">Devotional</a><a href="quiz.html">Bible quiz</a><a href="#watch">Videos</a><a href="events.html">Events</a><a href="bible-printables.html">Printables</a><a href="sermons.html">Sermons</a><a href="shop.html">Shop</a><a href="#apps">Apps</a><a href="#involved">Get involved</a><a href="#contact">Contact</a></div><span data-lang-slot></span><a class="btn give" href="https://www.zeffy.com/en-US/donation-form/partner-with-paul-timothy-leadership-network-inc" target="_blank" rel="noopener">Give</a>
   </div>
 </nav>
 
@@ -153,6 +178,15 @@ nav .give{min-height:40px;padding:0 18px;font-size:15px}
     <div class="heroimg"><img src="hero.jpg" alt="Speakers at a Paul-Timothy Leadership Network conference under the Training Tomorrow's Leaders Today banner"><span>Leadership conference, Ghana</span></div>
   </div>
 </header>
+
+<section class="theme27" aria-label="2027 year theme">
+  <div class="wrap">
+    <p class="t-k">2027 Year Theme</p>
+    <h2>Rebuilding the Walls</h2>
+    <blockquote>“And they said, Let us rise up and build. So they strengthened their hands for this good work.”<cite>Nehemiah 2:18 (KJV)</cite></blockquote>
+    <a class="btn" href="devotional.html">Follow the Nehemiah devotionals</a>
+  </div>
+</section>
 
 <section class="today" aria-label="Verse of the day">
   <div class="wrap">
@@ -180,23 +214,27 @@ nav .give{min-height:40px;padding:0 18px;font-size:15px}
     <div>
       <h2>Who we are</h2>
       <p>Our name comes from the Apostle Paul and young Timothy. Paul mentored Timothy, and Timothy went on to teach others. We believe every generation is called to pass faith and leadership to the next.</p>
-      <p>Paul-Timothy Leadership Network Inc. is an international, interdenominational Christian organization and a registered 501(c)(3) nonprofit. Through conferences, school outreach, mentoring and family resources, we invest in the leaders of tomorrow.</p>
-      <p class="mission" style="font:700 22px/1.3 Lexend,sans-serif;color:var(--orange);margin:6px 0 10px">Our mission: to reach children and youth for Christ.</p>
-      <p style="margin:0 0 6px;font-weight:600">How we do it:</p>
-      <ul style="margin:0 0 14px;padding-left:1.2em;max-width:62ch">
-        <li>Outreach in first cycle and middle schools</li>
-        <li>Day and residential camps</li>
-        <li>Social media ministry</li>
-        <li>Partnering with other parachurch organizations</li>
-        <li>An IT center for counseling, evangelism and career guidance</li>
-        <li>Training and equipping Sunday school and youth ministries</li>
-      </ul>
+      <p>Paul-Timothy Leadership Network Inc. is a registered 501(c)(3) nonprofit organization. Through conferences, school outreach, mentoring and family resources, we invest in the leaders of tomorrow.</p>
+      <div class="vm">
+        <div><span class="k">Our vision</span><p>Every saved child impacting their generation.</p></div>
+        <div><span class="k">Our mission</span><p>Reach every child with the gospel to impact their generation.</p></div>
+      </div>
+      <p style="margin-top:16px"><b>We are:</b></p>
+      <ul class="weare" aria-label="We are"><li>International</li><li>Inter-denominational</li><li>Christian</li><li>Independent</li><li>Non-profit</li><li>Non-governmental</li><li>Organization</li></ul>
       <div class="leader">
         <img src="isaac.jpg" alt="Isaac Lawer Martey, Founder and President, in a traditional Ghanaian smock" loading="lazy">
         <div>
           <b>Isaac Lawer Martey</b>
           <span>Founder and President</span>
           <p>A minister to children and youth, Isaac leads the network and created the Ladders of Faith and Steps of Faith family Bible games.</p>
+        </div>
+      </div>
+      <div class="leader">
+        <img src="bernard.jpg" alt="Bernard Asare, National Director, Ghana, in a dark suit and clerical collar" loading="lazy">
+        <div>
+          <b>Bernard Asare</b>
+          <span>National Director, Ghana</span>
+          <p>Bernard leads the network's ministry in Ghana, bringing leadership training, school outreach and mentoring to children, youth and families.</p>
         </div>
       </div>
     </div>
@@ -211,6 +249,10 @@ nav .give{min-height:40px;padding:0 18px;font-size:15px}
       <div class="card"><img src="canopy.jpg" alt="Schoolchildren seated outdoors at an outreach program" loading="lazy"><div><h3>School outreach</h3><p>Visiting schools to teach young people God's Word, good character and the courage to lead.</p></div></div>
       <div class="card"><img src="youth.jpg" alt="Students in uniform listening at a leadership session" loading="lazy"><div><h3>Leadership conferences</h3><p>Bringing pastors, teachers and youth together to train and equip the next generation of leaders.</p></div></div>
       <div class="card"><img src="teaching.jpg" alt="A leader teaching a small group" loading="lazy"><div><h3>Mentoring and family resources</h3><p>Walking with young leaders in the spirit of Paul and Timothy, and giving families tools like Ladders of Faith.</p></div></div>
+    </div>
+    <div class="lists">
+      <div><h3>Our programs</h3><ul><li>School outreach</li><li>Camps</li><li>Bible clubs</li><li>Vacation Bible School</li><li>Sporting activities</li><li>Computer centers</li><li>Social media resources</li><li>And more</li></ul></div>
+      <div><h3>Our activities include</h3><ul><li>Evangelism</li><li>Mentorship</li><li>Counseling</li><li>Career guidance</li><li>Leadership training</li><li>Sponsorship</li><li>And more</li></ul></div>
     </div>
   </div>
 </section>
@@ -320,6 +362,22 @@ nav .give{min-height:40px;padding:0 18px;font-size:15px}
   </div>
 </section>
 
+<section class="band apps" id="apps">
+  <div class="wrap">
+    <h2>Get our games as apps</h2>
+    <p style="margin:0;color:var(--soft);max-width:65ch">Install Ladders of Faith, Steps of Faith and Akosua Wondering on your phone or tablet. They open from your home screen like any app, and once opened they work even without internet. Free, with no app store needed.</p>
+    <div class="appgrid">
+      <a class="app" href="play.html"><img src="icon-ladders-192.png" alt=""><div><b>Ladders of Faith</b><span>Open, then install</span></div></a>
+      <a class="app" href="steps-of-faith.html"><img src="icon-steps-192.png" alt=""><div><b>Steps of Faith</b><span>Open, then install</span></div></a>
+      <a class="app" href="akosua-wondering.html"><img src="icon-akosua-192.png" alt=""><div><b>Akosua Wondering</b><span>Open, then install</span></div></a>
+    </div>
+    <div class="howto">
+      <div><h3>Android (Chrome)</h3><ol><li>Open the game above.</li><li>Tap the three dots at the top right.</li><li>Tap <b>Install app</b> or <b>Add to Home screen</b>.</li></ol></div>
+      <div><h3>iPhone and iPad (Safari)</h3><ol><li>Open the game above in Safari.</li><li>Tap the <b>Share</b> button.</li><li>Tap <b>Add to Home Screen</b>, then <b>Add</b>.</li></ol></div>
+    </div>
+  </div>
+</section>
+
 <section class="band watch" id="watch">
   <div class="wrap">
     <div>
@@ -331,13 +389,30 @@ nav .give{min-height:40px;padding:0 18px;font-size:15px}
   </div>
 </section>
 
+<section class="band" id="shop">
+  <div class="wrap">
+    <h2>Shop and free printables</h2>
+    <p style="max-width:65ch">Print the game boards, question cards and the Akosua activity book for free, or wear the games on a shirt, mug or tote bag. Every purchase supports the ministry.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:20px 0 24px">
+      <img src="shop-shirt-steps-of-faith-navy.jpg" alt="Steps of Faith T-shirt" loading="lazy" style="border-radius:14px">
+      <img src="shop-mug-medaase-nyame.jpg" alt="Medaase, Nyame mug" loading="lazy" style="border-radius:14px">
+      <img src="shop-tote-akosua-wondering.jpg" alt="Akosua Wondering tote bag" loading="lazy" style="border-radius:14px">
+      <img src="shop-stickers.jpg" alt="Sticker pack" loading="lazy" style="border-radius:14px">
+    </div>
+    <a class="btn" href="shop.html">Visit the shop</a>
+  </div>
+</section>
+
 <section class="band involve" id="involved">
   <div class="wrap">
     <h2>Get involved</h2>
+    <p style="margin:0;color:var(--soft);font-size:19px">You can join us as a prayer partner, volunteer, donor or resource person.</p>
     <div class="grid3">
-      <div class="card"><h3>Pray</h3><p>Pray for the children, youth and families we serve, and for the leaders mentoring them.</p></div>
-      <div class="card"><h3>Play and share</h3><p>Play Ladders of Faith, Steps of Faith and Akosua Wondering with your family, Sunday school or youth group, and share the link with others.</p></div>
-      <div class="card"><h3>Give</h3><p>Your gift helps fund school outreach, leadership training and printed games for churches and schools. Paul-Timothy Leadership Network Inc. is a registered 501(c)(3) nonprofit.</p><div class="ctas"><a class="btn" href="https://www.zeffy.com/en-US/donation-form/partner-with-paul-timothy-leadership-network-inc" target="_blank" rel="noopener">Give online</a></div></div>
+      <div class="card"><h3>Prayer partner</h3><p>Pray for the children, youth and families we serve, and for the leaders mentoring them.</p></div>
+      <div class="card"><h3>Volunteer</h3><p>Help at school outreach, camps, Bible clubs, Vacation Bible School, sporting activities and computer centers. <a href="#contact">Contact us</a> to serve.</p></div>
+      <div class="card"><h3>Donor</h3><p>Your gift helps fund school outreach, camps, leadership training, computer centers and printed games for churches and schools. Give securely online through Zeffy.</p><p style="margin-top:12px"><a class="btn" href="https://www.zeffy.com/en-US/donation-form/partner-with-paul-timothy-leadership-network-inc" target="_blank" rel="noopener">Give now</a></p></div>
+      <div class="card"><h3>Resource person</h3><p>Share your gifts as a speaker, teacher, counselor, mentor or career guide for the young people we reach.</p></div>
+      <div class="card"><h3>Play and share</h3><p>Play Ladders of Faith, Steps of Faith and Akosua Wondering with your family, Sunday school or youth group, print the <a href="shop.html#printables">free printables</a>, and share the link with others.</p></div>
     </div>
   </div>
 </section>
@@ -354,7 +429,7 @@ nav .give{min-height:40px;padding:0 18px;font-size:15px}
         <dt>Phone</dt><dd><a href="tel:+12404229126">+1 (240) 422-9126</a></dd>
         <dt>WhatsApp</dt><dd><a href="https://wa.me/12408614177">+1 (240) 861-4177</a></dd>
         <dt>Email</dt><dd><a href="mailto:paultimothyleadershipnetwork@gmail.com">paultimothyleadershipnetwork@gmail.com</a></dd>
-        <dt>Follow us</dt><dd><a href="https://www.facebook.com/paultimothyleadershipnetwork">Facebook</a> · <a href="https://www.youtube.com/@paultimothyleadershipnetwork">YouTube</a></dd>
+        <dt>Follow us</dt><dd><a href="https://www.facebook.com/paultimothyleadershipnetwork">Facebook</a> · <a href="https://www.youtube.com/@paul-timothy_leadership_net">YouTube (@paul-timothy_leadership_net)</a> · <a href="https://www.youtube.com/@paultimothyleadershipnetwork">YouTube (@paultimothyleadershipnetwork)</a></dd>
       </dl>
     </div>
     <div class="contactside">

@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en" data-ak="en">
 <head>
+<link rel="manifest" href="akosua.webmanifest"><meta name="theme-color" content="#ffe7ad"><link rel="apple-touch-icon" href="icon-akosua-180.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Akosua Wondering">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}img{max-width:100%}</style>
@@ -1970,4 +1971,5 @@ S=fresh();title();
 </script>
 <script>{const top=document.getElementById("top"),slot=document.querySelector("[data-lang-slot]");const place=()=>{const box=document.querySelector(".pt-lang");if(!box)return;if(top.hidden){box.classList.add("pt-float");document.documentElement.appendChild(box)}else{box.classList.remove("pt-float");slot.appendChild(box)}};new MutationObserver(place).observe(top,{attributes:true,attributeFilter:["hidden"]});document.addEventListener("DOMContentLoaded",()=>setTimeout(place,0));setTimeout(place,300)}</script>
 
+<script>if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
 </html>

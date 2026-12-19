@@ -98,6 +98,7 @@ body.bigboard #plist,body.bigboard #log,body.bigboard #play h2,body.bigboard #re
 body.bigboard #bigBtn{margin:0 0 0 auto!important;width:auto!important}
 @media(prefers-reduced-motion:reduce){.tok,.tok.slide{transition:none}.die.spin{animation:none}}
 </style>
+<link rel="manifest" href="ladders.webmanifest"><meta name="theme-color" content="#0b4ea2"><link rel="apple-touch-icon" href="icon-ladders-180.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladders of Faith">
 </head>
 <body>
 <div class="band"><div class="wrap">
@@ -372,5 +373,6 @@ let rsz;addEventListener("resize",()=>{clearTimeout(rsz);rsz=setTimeout(()=>{if(
 drawBoard();showDie(1);renderSetup();
 }
 </script>
+<script>if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
 </body>
 </html>

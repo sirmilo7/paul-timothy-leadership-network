@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Weekly Bible Quiz · Paul-Timothy Leadership Network</title>
+<script src="strings.js"></script><script src="i18n.js"></script><script src="quiz-i18n.js"></script>
 <meta name="description" content="A free weekly Bible quiz from Paul-Timothy Leadership Network Inc.: ten new questions every Monday for children, youth, families, Sunday schools and youth groups.">
 <link rel="icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -73,7 +74,7 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap;
   <div class="wrap">
     <a class="brand" href="index.html"><img src="emblem-white.png" alt="">Paul-Timothy<br>Leadership Network</a>
     <div class="links"><a href="index.html">Home</a><a href="devotional.html">Devotional</a><a href="quiz.html" aria-current="page">Bible quiz</a><a href="sermons.html">Sermons</a><a href="events.html">Events</a><a href="index.html#game">Games</a><a href="shop.html">Shop</a><a href="index.html#contact">Contact</a></div>
-    <a class="btn give" href="https://www.zeffy.com/en-US/donation-form/partner-with-paul-timothy-leadership-network-inc" target="_blank" rel="noopener">Give</a>
+    <span data-lang-slot></span><a class="btn give" href="https://www.zeffy.com/en-US/donation-form/partner-with-paul-timothy-leadership-network-inc" target="_blank" rel="noopener">Give</a>
   </div>
 </nav>
 
@@ -177,18 +178,22 @@ const SETS=[
 ];
 
 {
+  /* use the French or Spanish questions when the page is in that language */
+  const L=window.PT_LANG||"en",Q=(window.QUIZ_I18N||{})[L];
+  const t_=window.T||((s,v)=>s.replace(/\{(\w+)\}/g,(m,k)=>v&&v[k]!=null?v[k]:m)),tr=window.TR||(r=>r),bv=window.BV||(()=>"(KJV)");
+  if(Q)SETS.forEach((S,a)=>{const X=Q[a];if(!X)return;S.title=X.title;S.qs.forEach((q,b)=>{if(X.qs[b]){q[0]=X.qs[b][0];q[1]=X.qs[b][1]}q[3]=tr(q[3])})});
   const pad=n=>String(n).padStart(2,"0");
   const t=new Date(),today=t.getFullYear()+"-"+pad(t.getMonth()+1)+"-"+pad(t.getDate());
   const days=Math.floor((new Date(today+"T12:00:00")-new Date(START+"T12:00:00"))/864e5);
   const week=Math.max(0,Math.floor(days/7));
   const monday=w=>{const d=new Date(START+"T12:00:00");d.setDate(d.getDate()+w*7);return d};
-  const nice=d=>d.toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric"});
+  const nice=d=>d.toLocaleDateString(L==="en"?"en-US":L,{month:"long",day:"numeric",year:"numeric"});
   const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   const box=document.getElementById("quiz"),pick=document.getElementById("pick");
   let w=week,set,i,score,answers;
 
   // past quizzes: this week and up to the five weeks before it
-  for(let k=week;k>=Math.max(0,week-5);k--){const o=document.createElement("option");o.value=k;o.textContent=(k===week?"This week: ":"Week of "+nice(monday(k))+": ")+SETS[k%SETS.length].title;pick.appendChild(o)}
+  for(let k=week;k>=Math.max(0,week-5);k--){const o=document.createElement("option");o.value=k;o.textContent=k===week?t_("This week: {t}",{t:SETS[k%SETS.length].title}):t_("Week of {d}: {t}",{d:nice(monday(k)),t:SETS[k%SETS.length].title});pick.appendChild(o)}
   pick.onchange=()=>{w=+pick.value;intro();box.scrollIntoView({behavior:"smooth"})};
 
   const bestKey=k=>"pt-quiz-best-"+k;
@@ -197,13 +202,13 @@ const SETS=[
   function intro(){
     set=SETS[w%SETS.length];
     const best=getBest(w);
-    box.innerHTML='<div class="kick">'+(w===week?"This week\u2019s quiz":"Past quiz")+' \u00b7 week of '+nice(monday(w))+'</div><h2>'+esc(set.title)+'</h2><p class="meta">'+set.qs.length+' questions'+(best!==null?' \u00b7 your best score: '+best+' of '+set.qs.length:'')+'</p><p style="margin:0 0 6px;max-width:60ch">Pick the answer you think is right. You will see the right answer and the Bible verse after each question.</p><div class="row"><button class="btn" id="go">Start the quiz</button></div>';
+    box.innerHTML='<div class="kick">'+t_(w===week?"This week\u2019s quiz":"Past quiz")+' \u00b7 '+t_("week of {d}",{d:nice(monday(w))})+'</div><h2>'+esc(set.title)+'</h2><p class="meta">'+t_("{n} questions",{n:set.qs.length})+(best!==null?' \u00b7 '+t_("your best score: {b} of {n}",{b:best,n:set.qs.length}):'')+'</p><p style="margin:0 0 6px;max-width:60ch">'+t_("Pick the answer you think is right. You will see the right answer and the Bible verse after each question.")+'</p><div class="row"><button class="btn" id="go">'+t_("Start the quiz")+'</button></div>';
     document.getElementById("go").onclick=start;
   }
   function start(){i=0;score=0;answers=[];ask()}
   function ask(){
     const [q,opts]=set.qs[i];
-    box.innerHTML='<div class="kick">'+esc(set.title)+'</div><p class="meta" style="margin:6px 0 6px">Question '+(i+1)+' of '+set.qs.length+' \u00b7 Score: '+score+'</p><div class="bar"><i style="width:'+(i/set.qs.length*100)+'%"></i></div><p class="q">'+esc(q)+'</p><div class="opts">'+opts.map((o,k)=>'<button class="opt" data-k="'+k+'"><b>'+"ABCD"[k]+'</b>'+esc(o)+'</button>').join("")+'</div><div id="fb"></div>';
+    box.innerHTML='<div class="kick">'+esc(set.title)+'</div><p class="meta" style="margin:6px 0 6px">'+t_("Question {i} of {n}",{i:i+1,n:set.qs.length})+' \u00b7 '+t_("Score: {s}",{s:score})+'</p><div class="bar"><i style="width:'+(i/set.qs.length*100)+'%"></i></div><p class="q">'+esc(q)+'</p><div class="opts">'+opts.map((o,k)=>'<button class="opt" data-k="'+k+'"><b>'+"ABCD"[k]+'</b>'+esc(o)+'</button>').join("")+'</div><div id="fb"></div>';
     box.querySelectorAll(".opt").forEach(b=>b.onclick=()=>answer(+b.dataset.k));
     box.querySelector(".opt").focus({preventScroll:true});
   }
@@ -213,19 +218,19 @@ const SETS=[
     answers.push(ok);
     box.querySelectorAll(".opt").forEach((b,n)=>{b.disabled=true;if(n===right)b.classList.add("right");else if(n===k)b.classList.add("wrong")});
     const last=i===set.qs.length-1;
-    document.getElementById("fb").innerHTML='<div class="fb"><strong>'+(ok?"Well done!":"Not quite.")+'</strong> The answer is '+esc(opts[right])+'.<small>Read it in '+esc(ref)+' (KJV)</small></div><div class="row"><button class="btn blue" id="next">'+(last?"See my score":"Next question")+'</button></div>';
+    document.getElementById("fb").innerHTML='<div class="fb"><strong>'+t_(ok?"Well done!":"Not quite.")+'</strong> '+esc(t_("The answer is {a}.",{a:opts[right]}))+'<small>'+esc(t_("Read it in {r}",{r:ref+" "+bv()}))+'</small></div><div class="row"><button class="btn blue" id="next">'+t_(last?"See my score":"Next question")+'</button></div>';
     const nx=document.getElementById("next");nx.onclick=()=>{i++;last?done():ask()};nx.focus({preventScroll:true});
   }
   function done(){
     const n=set.qs.length,best=getBest(w);
     if(best===null||score>+best){try{localStorage.setItem(bestKey(w),score)}catch(e){}}
-    const word=score===n?"Perfect score! Praise God!":score>=n*.7?"Great job! You know your Bible.":score>=n*.4?"Good effort! Keep reading.":"Keep going! Every week you will learn more.";
+    const word=t_(score===n?"Perfect score! Praise God!":score>=n*.7?"Great job! You know your Bible.":score>=n*.4?"Good effort! Keep reading.":"Keep going! Every week you will learn more.");
     const url=location.href.split("#")[0].split("?")[0];
-    const msg="I scored "+score+" out of "+n+" on this week's Bible quiz, \u201c"+set.title+"\u201d, from Paul-Timothy Leadership Network. Can you beat me? "+url;
-    box.innerHTML='<div class="kick">Your score</div><h2>'+esc(set.title)+'</h2><p class="score">'+score+' / '+n+'</p><p style="margin:0;font-weight:700">'+word+'</p>'+
+    const msg=t_("I scored {s} out of {n} on this week's Bible quiz, \u201c{t}\u201d, from Paul-Timothy Leadership Network. Can you beat me? {u}",{s:score,n:n,t:set.title,u:url+(L==="en"?"":"?lang="+L)});
+    box.innerHTML='<div class="kick">'+t_("Your score")+'</div><h2>'+esc(set.title)+'</h2><p class="score">'+score+' / '+n+'</p><p style="margin:0;font-weight:700">'+word+'</p>'+
       '<ul class="review">'+set.qs.map((x,k)=>'<li class="'+(answers[k]?"y":"n")+'"><span>'+(answers[k]?"\u2713":"\u2717")+'</span> '+esc(x[0])+' <b>'+esc(x[1][x[2]])+'</b> <small style="color:var(--soft)">('+esc(x[3])+')</small></li>').join("")+'</ul>'+
-      '<div class="row"><button class="btn" id="again">Play again</button><a class="btn green" href="https://wa.me/?text='+encodeURIComponent(msg)+'" target="_blank" rel="noopener">Challenge a friend on WhatsApp</a><a class="btn blue" href="devotional.html">Read this week\u2019s devotional</a></div>'+
-      '<p class="meta" style="margin-top:18px">A new quiz comes out every Monday.</p>';
+      '<div class="row"><button class="btn" id="again">'+t_("Play again")+'</button><a class="btn green" href="https://wa.me/?text='+encodeURIComponent(msg)+'" target="_blank" rel="noopener">'+t_("Challenge a friend on WhatsApp")+'</a><a class="btn blue" href="devotional.html">'+t_("Read this week\u2019s devotional")+'</a></div>'+
+      '<p class="meta" style="margin-top:18px">'+t_("A new quiz comes out every Monday.")+'</p>';
     document.getElementById("again").onclick=start;
   }
   intro();

@@ -46,7 +46,8 @@ body.big .controls.mini .spinner{height:54px;width:70px}
 body.big .controls.mini .spinNum{font-size:2rem}
 body.big .controls.mini #status{grid-column:1/-1}
 @media(max-width:800px){main{grid-template-columns:1fr}.board{gap:3px}.cell{border-radius:7px}.panel{padding:12px}}
-</style></head>
+</style><link rel="manifest" href="steps.webmanifest"><meta name="theme-color" content="#072c66"><link rel="apple-touch-icon" href="icon-steps-180.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Steps of Faith">
+</head>
 <body>
 <header><div style="max-width:1150px;margin:0 auto 8px;text-align:left"><span data-lang-slot style="float:right"></span><a href="index.html" style="color:#cfe6ff;font-weight:700;text-decoration:none">&larr; Back to Paul–Timothy Leadership Network</a></div><img src="emblem-white.png" alt="" style="width:74px;margin:0 auto 6px;display:block"><div class="brand">PAUL–TIMOTHY LEADERSHIP NETWORK INC.</div><div class="logo">STEPS OF FAITH</div><div class="tag">An Interactive Journey of Faith, Wisdom and Biblical Discovery</div></header>
 <main>
@@ -170,4 +171,5 @@ function fitBig(){const c=document.querySelector('.controls');document.body.styl
 addEventListener('resize',fitBig);
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&document.body.classList.contains('big'))setBig(false)});
 setupBoard();render();
-</script></body></html>
+</script><script>if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
+</body></html>

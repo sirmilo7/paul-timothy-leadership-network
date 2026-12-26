@@ -1,0 +1,38 @@
+{
+ "id": "app.html",
+ "name": "PTLN Bible Games",
+ "short_name": "Bible Games",
+ "description": "Ladders of Faith and Steps of Faith: family Bible games from Paul-Timothy Leadership Network.",
+ "start_url": "app.html?source=app",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#072c66",
+ "theme_color": "#072c66",
+ "categories": [
+  "games",
+  "education",
+  "kids"
+ ],
+ "lang": "en",
+ "icons": [
+  {
+   "src": "icon-games-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-games-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-games-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

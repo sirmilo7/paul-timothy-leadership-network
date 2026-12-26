@@ -1,6 +1,6 @@
 // Paul-Timothy Leadership Network: offline support for the game apps
-const CACHE='ptln-games-v4';
-const CORE=['play.html','steps-of-faith.html','akosua-wondering.html','akosua-wondering-fr.html','akosua-wondering-es.html','index.html',
+const CACHE='ptln-games-v5';
+const CORE=['app.html','app-mode.js','games.webmanifest','icon-games-192.png','icon-games-512.png','icon-games-maskable-512.png','privacy.html','fonts.css','baloo2.woff2','nunito.woff2','play.html','steps-of-faith.html','akosua-wondering.html','akosua-wondering-fr.html','akosua-wondering-es.html','index.html',
  'strings.js','i18n.js','lof-data.js','sof-data.js','verses.js','favicon.png','emblem-white.png',
  'icon-ladders-192.png','icon-ladders-512.png','icon-steps-192.png','icon-steps-512.png','icon-akosua-192.png','icon-akosua-512.png',
  'ladders.webmanifest','steps.webmanifest','akosua.webmanifest'];

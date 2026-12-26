@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PTLN Bible Games</title>
+<meta name="description" content="Ladders of Faith and Steps of Faith, family Bible games from Paul-Timothy Leadership Network.">
+<meta name="theme-color" content="#072c66">
+<link rel="icon" href="favicon.png">
+<link rel="manifest" href="games.webmanifest">
+<link rel="apple-touch-icon" href="icon-games-180.png">
+<script src="strings.js"></script><script src="i18n.js"></script><script src="app-mode.js"></script>
+<script>try{sessionStorage.setItem("ptln-app","1")}catch(e){}</script>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#fff;background:linear-gradient(160deg,#0b4ea2,#072c66 60%,#051d45);min-height:100vh;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.top{display:flex;justify-content:flex-end;padding:12px 14px 0}
+header{text-align:center;padding:10px 18px 6px}
+header img{width:120px;height:auto;opacity:.95}
+h1{margin:8px 0 4px;font-size:clamp(2rem,7vw,3rem);line-height:1.05;font-weight:900;color:#ffd65b;text-shadow:0 3px 0 #8b5b08}
+.sub{margin:0 auto;max-width:520px;color:#cfe6ff;font-size:1.05rem}
+main{max-width:900px;margin:0 auto;padding:18px 16px 10px;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+a.card{display:flex;flex-direction:column;align-items:center;text-align:center;text-decoration:none;color:#10264a;background:#fff;border-radius:22px;padding:20px 18px 22px;box-shadow:0 10px 30px rgba(0,0,0,.3);transition:transform .15s}
+a.card:active{transform:scale(.98)}
+a.card:focus-visible{outline:4px solid #ffd65b;outline-offset:3px}
+a.card img{width:110px;height:110px;border-radius:24px}
+a.card h2{margin:12px 0 6px;font-size:1.5rem;color:#072c66}
+a.card p{margin:0 0 14px;color:#33496b;line-height:1.4}
+.play{display:inline-block;background:#f37021;color:#fff;font-weight:800;font-size:1.15rem;border-radius:999px;padding:12px 34px}
+.note{text-align:center;color:#cfe6ff;max-width:600px;margin:6px auto 0;padding:0 18px;font-size:.95rem}
+footer{text-align:center;color:#a9c4ea;font-size:.85rem;padding:22px 16px 26px}
+footer a{color:#fff}
+</style>
+</head>
+<body>
+<div class="top"><span data-lang-slot></span></div>
+<header>
+  <img src="emblem-white.png" alt="Paul-Timothy Leadership Network" width="120" height="59">
+  <h1>PTLN Bible Games</h1>
+  <p class="sub">Family Bible games from Paul-Timothy Leadership Network</p>
+</header>
+<main>
+  <a class="card" href="play.html">
+    <img src="icon-ladders-512.png" alt="" width="110" height="110">
+    <h2>Ladders of Faith</h2>
+    <p>Climb with good choices, answer Bible questions and race to Heaven. For 2 to 4 players.</p>
+    <span class="play">Play</span>
+  </a>
+  <a class="card" href="steps-of-faith.html">
+    <img src="icon-steps-512.png" alt="" width="110" height="110">
+    <h2>Steps of Faith</h2>
+    <p>Spin, take Steps of Faith and race to the Crown with 200 Bible cards.</p>
+    <span class="play">Play</span>
+  </a>
+</main>
+<p class="note">Play together on one phone or tablet. The games keep working offline after the first visit.</p>
+<footer>© 2026 Paul-Timothy Leadership Network Inc. · <a href="privacy.html">Privacy policy</a></footer>
+<script>if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
+</body>
+</html>

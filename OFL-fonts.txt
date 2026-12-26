@@ -95,3 +95,5 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
 Baloo 2: Copyright 2019 The Baloo 2 Project Authors (https://github.com/EkType/Baloo2), licensed under the SIL Open Font License 1.1 above.
 Nunito: Copyright 2014 The Nunito Project Authors (https://github.com/googlefonts/nunito), licensed under the SIL Open Font License 1.1 above.
+Figtree: Copyright 2022 The Figtree Project Authors (https://github.com/erikdkennedy/figtree), licensed under the SIL Open Font License 1.1 above.
+Young Serif: Copyright 2023 The Young Serif Project Authors (https://github.com/noirblancrouge/YoungSerif), licensed under the SIL Open Font License 1.1 above.

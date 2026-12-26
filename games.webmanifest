@@ -2,7 +2,7 @@
  "id": "app.html",
  "name": "PTLN Bible Games",
  "short_name": "Bible Games",
- "description": "Ladders of Faith and Steps of Faith: family Bible games from Paul-Timothy Leadership Network.",
+ "description": "Ladders of Faith, Steps of Faith and Akosua Wondering: family Bible games from Paul-Timothy Leadership Network.",
  "start_url": "app.html?source=app",
  "scope": "./",
  "display": "standalone",

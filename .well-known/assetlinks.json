@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "org.ptln.biblegames",
+      "sha256_cert_fingerprints": [
+        "FD:D1:8A:E6:8F:C8:96:EB:20:D1:9B:CA:D7:1D:7D:E3:59:0E:72:D1:8E:56:2E:BE:D7:57:B2:38:20:EC:1D:0A"
+      ]
+    }
+  }
+]
